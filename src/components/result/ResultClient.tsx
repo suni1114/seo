@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useMemo, useRef, useState } from "react";
 import { Container } from "@/components/ui/Container";
 import { ResultHeader } from "@/components/result/ResultHeader";
+import { ResultNotice } from "@/components/result/ResultNotice";
 import { ScoreGauge } from "@/components/score/ScoreGauge";
 import { CategoryCard } from "@/components/score/CategoryCard";
 import { DetailList } from "@/components/result/DetailList";
@@ -11,44 +11,26 @@ import { Tabs, TabList, Tab, TabPanel } from "@/components/tabs/Tabs";
 import HeroIntro from "@/components/animations/HeroIntro";
 import RevealOnScroll from "@/components/animations/RevealOnScroll";
 import StaggerChildren from "@/components/animations/StaggerChildren";
-import { buildMockResult } from "@/lib/mock";
+import type { DiagnosticResult } from "@/lib/types";
 import { getGrade } from "@/lib/score";
 
-export function ResultClient() {
-  const params = useSearchParams();
-  const router = useRouter();
-  const url = params.get("url")?.trim() ?? "";
+interface ResultClientProps {
+  result: DiagnosticResult;
+}
+
+export function ResultClient({ result }: ResultClientProps) {
+  const data = result;
 
   const [tab, setTab] = useState<string>("seo");
   const tabsSectionRef = useRef<HTMLDivElement | null>(null);
 
-  useEffect(() => {
-    if (!url) {
-      router.replace("/");
-    }
-  }, [url, router]);
-
-  const data = useMemo(() => {
-    if (!url) return null;
-    return buildMockResult(url);
-  }, [url]);
-
   const counts = useMemo(() => {
     const acc = { pass: 0, warn: 0, fail: 0 };
-    if (!data) return acc;
     for (const cat of data.categories) {
       for (const it of cat.items) acc[it.status] += 1;
     }
     return acc;
   }, [data]);
-
-  if (!data) {
-    return (
-      <Container className="py-20">
-        <p className="text-sm text-fg-muted">URL이 누락되어 홈으로 이동합니다…</p>
-      </Container>
-    );
-  }
 
   const handleSelectCategory = (key: string) => {
     setTab(key);
@@ -81,6 +63,8 @@ export function ResultClient() {
         <HeroIntro>
           <ResultHeader url={data.url} scannedAt={data.scannedAt} />
         </HeroIntro>
+
+        {data.notice && <ResultNotice notice={data.notice} />}
 
         <section
           aria-label="진단 점수"
@@ -224,6 +208,14 @@ export function ResultClient() {
                       </span>
                     </div>
                   </header>
+                  <p className="mb-4 text-xs sm:text-sm text-fg-subtle">
+                    총 <span className="font-bold text-fg">{c.items.length}</span>개 항목 검사 ·{" "}
+                    <span className="text-success font-bold">양호 {c.items.filter((it) => it.status === "pass").length}</span>
+                    {" / "}
+                    <span className="text-warning font-bold">주의 {c.items.filter((it) => it.status === "warn").length}</span>
+                    {" / "}
+                    <span className="text-danger font-bold">위험 {c.items.filter((it) => it.status === "fail").length}</span>
+                  </p>
                   <DetailList items={c.items} />
                 </TabPanel>
               ))}

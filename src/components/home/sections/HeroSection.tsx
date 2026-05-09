@@ -9,8 +9,6 @@ import FloatingObject from "@/components/animations/FloatingObject";
 const CHIPS = ["SEO", "AEO", "GEO", "성능", "접근성", "콘텐츠"] as const;
 
 const HEADLINE = "검색이 모르는 브랜드는,\n없는 브랜드입니다.";
-const BRAND_START = "검색이 모르는 브랜드는,\n".length;
-const BRAND_END = BRAND_START + "없는 브랜드".length;
 
 function TypewriterHeadline() {
   const [count, setCount] = useState(0);
@@ -20,12 +18,17 @@ function TypewriterHeadline() {
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    if (reduced) {
-      setCount(HEADLINE.length);
-      return;
-    }
     let cancelled = false;
     let timeoutId: ReturnType<typeof setTimeout>;
+    if (reduced) {
+      timeoutId = setTimeout(() => {
+        if (!cancelled) setCount(HEADLINE.length);
+      }, 0);
+      return () => {
+        cancelled = true;
+        clearTimeout(timeoutId);
+      };
+    }
     const tick = (i: number) => {
       if (cancelled) return;
       setCount(i);

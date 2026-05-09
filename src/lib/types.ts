@@ -33,9 +33,21 @@ export interface OverallScore {
   grade: Grade;
 }
 
+export type DiagnosticNoticeType =
+  | "bot-blocked"
+  | "sparse-shell"
+  | "fetch-degraded";
+
+export interface DiagnosticNotice {
+  type: DiagnosticNoticeType;
+  title: string;
+  message: string;
+}
+
 export interface DiagnosticResult {
   url: string;
   scannedAt: string;
   overall: OverallScore;
   categories: CategoryScore[];
+  notice?: DiagnosticNotice;
 }

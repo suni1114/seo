@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Container } from "@/components/ui/Container";
+import { startDiagnose } from "@/app/actions/diagnose";
 
 const STEPS = [
   { id: "fetch", label: "페이지 가져오는 중" },
@@ -12,7 +13,8 @@ const STEPS = [
   { id: "compose", label: "결과 구성 중" },
 ] as const;
 
-const STEP_DURATION_MS = 600;
+const MIN_DURATION_MS = 2400;
+const STEP_INTERVAL = 480;
 
 export function DiagnoseClient() {
   const router = useRouter();
@@ -31,6 +33,9 @@ export function DiagnoseClient() {
   }, [rawUrl]);
 
   const [stepIndex, setStepIndex] = useState(0);
+  const [done, setDone] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const triggered = useRef(false);
 
   useEffect(() => {
     if (!safeUrl) {
@@ -39,31 +44,48 @@ export function DiagnoseClient() {
   }, [safeUrl, router]);
 
   useEffect(() => {
-    if (!safeUrl) return;
-    if (stepIndex >= STEPS.length) {
-      const t = setTimeout(() => {
-        router.replace(`/result?url=${encodeURIComponent(safeUrl)}`);
-      }, 200);
-      return () => clearTimeout(t);
-    }
-    const t = setTimeout(() => {
-      setStepIndex((i) => i + 1);
-    }, STEP_DURATION_MS);
+    if (!safeUrl || triggered.current) return;
+    triggered.current = true;
+    const startedAt = Date.now();
+
+    startDiagnose(safeUrl)
+      .then((res) => {
+        const elapsed = Date.now() - startedAt;
+        const remaining = Math.max(0, MIN_DURATION_MS - elapsed);
+        setTimeout(() => {
+          if (!res.ok) {
+            setErrorMsg(res.error ?? "진단 중 오류가 발생했습니다.");
+            return;
+          }
+          setDone(true);
+          router.replace(`/result?url=${encodeURIComponent(safeUrl)}`);
+        }, remaining);
+      })
+      .catch((err) => {
+        setErrorMsg(err instanceof Error ? err.message : "네트워크 오류");
+      });
+  }, [safeUrl, router]);
+
+  useEffect(() => {
+    if (!safeUrl || done || errorMsg) return;
+    if (stepIndex >= STEPS.length - 1) return;
+    const t = setTimeout(() => setStepIndex((i) => i + 1), STEP_INTERVAL);
     return () => clearTimeout(t);
-  }, [stepIndex, safeUrl, router]);
+  }, [stepIndex, safeUrl, done, errorMsg]);
 
   if (!safeUrl) {
     return null;
   }
 
   const totalSteps = STEPS.length;
-  const completedSteps = Math.min(stepIndex, totalSteps);
-  const currentStep =
-    stepIndex < totalSteps ? STEPS[stepIndex] : STEPS[totalSteps - 1];
-  const progressPct = Math.min(
-    100,
-    Math.round(((completedSteps + (stepIndex < totalSteps ? 0.5 : 0)) / totalSteps) * 100),
-  );
+  const completedSteps = Math.min(stepIndex, totalSteps - 1);
+  const currentStep = STEPS[Math.min(stepIndex, totalSteps - 1)];
+  const progressPct = done
+    ? 100
+    : Math.min(
+        95,
+        Math.round(((completedSteps + 0.5) / totalSteps) * 100),
+      );
 
   let displayHost = safeUrl;
   try {
@@ -81,7 +103,7 @@ export function DiagnoseClient() {
           </p>
 
           <h1 className="mt-4 text-4xl sm:text-6xl font-black tracking-tight text-white">
-            {stepIndex < totalSteps ? "진단 중" : "거의 다 됐어요"}
+            {errorMsg ? "진단 실패" : done ? "거의 다 됐어요" : "진단 중"}
           </h1>
 
           <p className="mt-4 max-w-2xl text-sm sm:text-base text-white/80">
@@ -101,8 +123,8 @@ export function DiagnoseClient() {
                 aria-live="polite"
                 aria-atomic="true"
               >
-                {currentStep.label}
-                {stepIndex < totalSteps && (
+                {errorMsg ? "오류 발생" : currentStep.label}
+                {!errorMsg && !done && (
                   <span aria-hidden="true" className="ml-2 inline-block">
                     <DotPulse />
                   </span>
@@ -127,32 +149,58 @@ export function DiagnoseClient() {
               />
             </div>
 
-            <ol className="mt-10 space-y-3" aria-label="진단 단계">
-              {STEPS.map((step, idx) => {
-                const state =
-                  idx < stepIndex ? "done" : idx === stepIndex ? "active" : "pending";
-                return (
-                  <li
-                    key={step.id}
-                    className="flex items-center gap-3 text-sm sm:text-base"
-                    aria-current={state === "active" ? "step" : undefined}
+            {errorMsg ? (
+              <div
+                role="alert"
+                className="mt-8 border border-white/30 bg-white/10 p-5 text-sm sm:text-base"
+              >
+                <p className="font-bold text-white">{errorMsg}</p>
+                <p className="mt-2 text-white/70">
+                  URL이 올바른지, 외부에서 접근 가능한지 확인 후 다시 시도해
+                  주세요.
+                </p>
+                <div className="mt-5">
+                  <button
+                    type="button"
+                    onClick={() => router.replace("/")}
+                    className="inline-flex items-center justify-center rounded-pill bg-white px-5 py-2.5 text-sm font-bold text-brand transition-opacity hover:opacity-90"
                   >
-                    <StepIcon state={state} />
-                    <span
-                      className={
-                        state === "done"
-                          ? "text-white/70"
-                          : state === "active"
-                            ? "text-white font-bold"
-                            : "text-white/50"
-                      }
+                    홈으로 돌아가기
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <ol className="mt-10 space-y-3" aria-label="진단 단계">
+                {STEPS.map((step, idx) => {
+                  const state =
+                    idx < stepIndex
+                      ? "done"
+                      : idx === stepIndex
+                        ? "active"
+                        : "pending";
+                  return (
+                    <li
+                      key={step.id}
+                      className="flex items-center gap-3 text-sm sm:text-base"
+                      aria-current={state === "active" ? "step" : undefined}
                     >
-                      {step.label}
-                    </span>
-                  </li>
-                );
-              })}
-            </ol>
+                      <StepIcon state={state} />
+                      <span
+                        className={
+                          state === "done"
+                            ? "text-white/70"
+                            : state === "active"
+                              ? "text-white font-bold"
+                              : "text-white/50"
+                        }
+                      >
+                        {step.label}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
           </div>
         </div>
       </Container>
