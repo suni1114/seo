@@ -98,7 +98,7 @@ export function HelpSection() {
 
           <RevealOnScroll delay={0.1}>
             <p className="mt-4 break-keep leading-relaxed text-fg-muted">
-              진단은 시작일 뿐. d-ad가 검색 노출 개선부터 콘텐츠 제작, 기술 SEO
+              진단은 시작일 뿐. 디애드가 검색 노출 개선부터 콘텐츠 제작, 기술 SEO
               구현까지 함께합니다.
             </p>
           </RevealOnScroll>

@@ -3,7 +3,7 @@ import { DiagnoseClient } from "@/components/diagnose/DiagnoseClient";
 import { Loader } from "@/components/diagnose/Loader";
 
 export const metadata = {
-  title: "진단 중 — d-ad SEO 진단",
+  title: "진단 중 — 디애드 SEO 진단",
 };
 
 export default function DiagnosePage() {

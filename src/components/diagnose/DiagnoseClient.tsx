@@ -77,7 +77,7 @@ export function DiagnoseClient() {
       <Container>
         <div className="min-h-[80vh] py-20 sm:py-28 flex flex-col justify-center">
           <p className="text-xs uppercase tracking-wide text-white/70">
-            d-ad / 진단 진행
+            디애드 / 진단 진행
           </p>
 
           <h1 className="mt-4 text-4xl sm:text-6xl font-black tracking-tight text-white">

@@ -93,32 +93,37 @@ export function UrlForm() {
           type="submit"
           disabled={submitting}
           className="
-            inline-flex h-12 shrink-0 items-center justify-center gap-1.5
-            whitespace-nowrap rounded-pill bg-brand px-5
+            btn-3d relative overflow-hidden
+            inline-flex h-12 shrink-0 items-center justify-center gap-2
+            whitespace-nowrap rounded-pill px-5
             text-sm font-bold text-white
-            hover:bg-brand-deep
+            transition-transform duration-300 ease-out
             focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
-            active:translate-y-px
             disabled:cursor-not-allowed disabled:opacity-70
             sm:h-14 sm:px-7 sm:text-base
-            transition-colors
           "
         >
-          <span>{submitting ? "이동 중…" : "진단"}</span>
+          <span
+            aria-hidden="true"
+            className="btn-3d-shimmer pointer-events-none absolute inset-0"
+          />
+          <span className="relative z-10">
+            {submitting ? "이동 중…" : "진단"}
+          </span>
           {!submitting && (
             <svg
               aria-hidden="true"
-              width="16"
-              height="16"
+              width="14"
+              height="14"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2.5"
+              strokeWidth="3"
               strokeLinecap="round"
               strokeLinejoin="round"
+              className="relative z-10"
             >
-              <path d="M5 12h14" />
-              <path d="m13 5 7 7-7 7" />
+              <path d="m9 6 6 6-6 6" />
             </svg>
           )}
         </button>

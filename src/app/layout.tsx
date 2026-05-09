@@ -3,9 +3,9 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
-const SITE_TITLE = "d-ad — SEO·AEO·GEO 통합 진단";
+const SITE_TITLE = "디애드 — SEO·AEO·GEO 통합 진단";
 const SITE_DESCRIPTION =
-  "URL 한 줄로 검색엔진·답변엔진·AI 검색·성능·접근성·콘텐츠 6개 영역 60+ 항목을 진단합니다. 결과를 바탕으로 d-ad가 다음 단계를 함께 설계합니다.";
+  "URL 한 줄로 검색엔진·답변엔진·AI 검색·성능·접근성·콘텐츠 6개 영역 60+ 항목을 진단합니다. 결과를 바탕으로 디애드가 다음 단계를 함께 설계합니다.";
 
 export const metadata: Metadata = {
   title: SITE_TITLE,

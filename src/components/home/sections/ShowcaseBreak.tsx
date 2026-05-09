@@ -60,15 +60,15 @@ export function ShowcaseBreak() {
       <Container>
         <RevealOnScroll>
           <div className="relative z-20 max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.32em] text-fg">
+            <p className="text-xs font-bold uppercase tracking-[0.32em] text-white">
               Insight
             </p>
-            <h2 className="mt-6 break-keep text-3xl font-black leading-[1.05] tracking-tight text-fg sm:text-4xl lg:text-5xl">
+            <h2 className="mt-6 break-keep text-3xl font-black leading-[1.05] tracking-tight text-white sm:text-4xl lg:text-5xl">
               추측은 그만,
               <br />
               측정부터 합니다.
             </h2>
-            <p className="mt-6 max-w-md break-keep text-base font-medium leading-relaxed text-fg sm:text-lg">
+            <p className="mt-6 max-w-md break-keep text-base font-medium leading-relaxed text-white sm:text-lg">
               60+ 항목을 60초 안에 점검합니다. 어디가 새고 있는지, 무엇부터
               고쳐야 하는지 — 한 화면에서 확인하세요.
             </p>

@@ -10,11 +10,11 @@ export function Header() {
           <Link
             href="/"
             className="inline-flex items-center"
-            aria-label="d-ad 홈"
+            aria-label="디애드 홈"
           >
             <Image
               src="/brand/dad-logo.png"
-              alt="d-ad"
+              alt="디애드"
               width={100}
               height={33}
               priority

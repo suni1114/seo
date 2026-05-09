@@ -10,7 +10,7 @@ export function Footer() {
             <div>
               <Image
                 src="/brand/dad-logo-footer.png"
-                alt="d-ad"
+                alt="디애드"
                 width={155}
                 height={50}
                 className="h-10 w-auto"

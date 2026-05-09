@@ -1,3 +1,4 @@
+@import url("https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.1/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css");
 @import "tailwindcss";
 
 @theme {
@@ -33,11 +34,8 @@
   --color-accent-blue: #1b42de;
 
   /* === Typography === */
-  --font-sans:
-    "Helvetica Neue", Helvetica, Arial, "Apple SD Gothic Neo", "Malgun Gothic",
-    "맑은 고딕", sans-serif;
-  --font-display:
-    "Helvetica Neue", Helvetica, Arial, "Apple SD Gothic Neo", sans-serif;
+  --font-sans: "Wanted Sans Variable", "Wanted Sans", sans-serif;
+  --font-display: "Wanted Sans Variable", "Wanted Sans", sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
   /* === Type scale === */
@@ -127,6 +125,11 @@
     background: var(--color-brand);
     color: #fff;
   }
+
+  img {
+    -webkit-user-drag: none;
+    user-select: none;
+  }
 }
 
 /* Mobile tab bar: scroll-snap + edge fade */
@@ -174,6 +177,64 @@
   }
   51%,
   100% {
+    opacity: 0;
+  }
+}
+
+@keyframes btn-shimmer {
+  0% {
+    background-position: -180% 0;
+  }
+  100% {
+    background-position: 280% 0;
+  }
+}
+
+@keyframes btn-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 8px 22px -10px rgba(27, 66, 222, 0.32),
+      0 3px 10px -4px rgba(27, 66, 222, 0.22),
+      inset 0 2px 0 rgba(255, 255, 255, 0.35),
+      inset 0 -2px 0 rgba(0, 0, 0, 0.12);
+  }
+  50% {
+    box-shadow:
+      0 12px 30px -8px rgba(27, 66, 222, 0.42),
+      0 5px 14px -4px rgba(27, 66, 222, 0.3),
+      inset 0 2px 0 rgba(255, 255, 255, 0.45),
+      inset 0 -2px 0 rgba(0, 0, 0, 0.12);
+  }
+}
+
+.btn-3d {
+  background: linear-gradient(135deg, #8ba0ff 0%, #4e6cf5 50%, #1f3dda 100%);
+  animation: btn-glow 6.5s ease-in-out infinite;
+  transition: transform 0.3s ease-out;
+}
+.btn-3d:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+.btn-3d:active {
+  transform: translateY(0) scale(0.98);
+}
+.btn-3d-shimmer {
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 70%
+  );
+  background-size: 220% 100%;
+  animation: btn-shimmer 5.5s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-3d {
+    animation: none;
+  }
+  .btn-3d-shimmer {
+    animation: none;
     opacity: 0;
   }
 }
