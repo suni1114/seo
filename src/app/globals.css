@@ -1,26 +1,219 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* === Color: brand === */
+  --color-brand: #1b42de;
+  --color-brand-deep: #1f3dda;
+  --color-brand-soft: #e8edff;
+
+  /* === Color: text === */
+  --color-fg: #222222;
+  --color-fg-muted: #6f6f6f;
+  --color-fg-subtle: #9d9d9d;
+  --color-fg-faint: #b2b2b2;
+
+  /* === Color: surface === */
+  --color-bg: #ffffff;
+  --color-bg-soft: #fafafa;
+  --color-bg-invert: #232323;
+  --color-bg-invert-2: #2f2f2f;
+
+  /* === Color: semantic (diagnosis) === */
+  --color-success: #16a34a;
+  --color-success-soft: #dcfce7;
+  --color-warning: #f59e0b;
+  --color-warning-soft: #fef3c7;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fee2e2;
+
+  /* === Color: card accents === */
+  --color-accent-red: #e0162b;
+  --color-accent-purple: #4b1e8a;
+  --color-accent-yellow: #f2c200;
+  --color-accent-blue: #1b42de;
+
+  /* === Typography === */
+  --font-sans:
+    var(--font-pretendard), "Pretendard Variable", "Pretendard",
+    "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Malgun Gothic", "맑은 고딕", Arial, sans-serif;
+  --font-display:
+    var(--font-pretendard), "Pretendard Variable", "Helvetica Neue", "Helvetica",
+    "Apple SD Gothic Neo", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* === Type scale === */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.375rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.625rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 2rem;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 2.375rem;
+  --text-3xl: 2.25rem;
+  --text-3xl--line-height: 2.9375rem;
+  --text-4xl: 3rem;
+  --text-4xl--line-height: 3.875rem;
+  --text-5xl: 4rem;
+  --text-5xl--line-height: 4.875rem;
+  --text-6xl: 5rem;
+  --text-6xl--line-height: 6rem;
+  --text-7xl: 6.25rem;
+  --text-7xl--line-height: 7rem;
+
+  /* === Tracking === */
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.08em;
+
+  /* === Layout === */
+  --container-max: 1320px;
+  --container-px: 20px;
+  --container-px-md: 40px;
+  --section-py-sm: 96px;
+  --section-py-md: 140px;
+  --section-py-lg: 200px;
+
+  /* === Radius === */
+  --radius-sm: 2px;
+  --radius-md: 8px;
+  --radius-pill: 9999px;
+
+  /* === Shadow === */
+  --shadow-sticky: 0 8px 32px rgba(34, 34, 34, 0.08);
+
+  /* === Motion === */
+  --ease-standard: cubic-bezier(0.2, 0.6, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-mid: 240ms;
+  --duration-slow: 480ms;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    word-break: keep-all;
+    line-break: strict;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg-muted);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-fg);
+    font-weight: 900;
+    letter-spacing: var(--tracking-tight);
+  }
+
+  h4 {
+    font-weight: 700;
+  }
+
+  ::selection {
+    background: var(--color-brand);
+    color: #fff;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Mobile tab bar: scroll-snap + edge fade */
+.result-tabbar-list {
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+.result-tabbar-list::-webkit-scrollbar {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .result-tabbar {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 24px,
+      #000 calc(100% - 24px),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 24px,
+      #000 calc(100% - 24px),
+      transparent 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes diagnose-spin {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+}
+
+.diagnose-spin {
+  animation: diagnose-spin 900ms ease-in-out infinite;
+}
+
+@keyframes diagnose-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.diagnose-dots > span {
+  animation: diagnose-dot 1100ms ease-in-out infinite;
+}
+.diagnose-dots > span:nth-child(2) {
+  animation-delay: 150ms;
+}
+.diagnose-dots > span:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diagnose-spin,
+  .diagnose-dots > span {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
