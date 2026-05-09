@@ -78,7 +78,7 @@ export function CategoryCard({ category, active, onSelect }: CategoryCardProps) 
       onClick={handleClick}
       onKeyDown={handleKey}
       aria-pressed={active}
-      className={`group flex w-full flex-col items-stretch gap-4 rounded-3xl border bg-white p-5 sm:p-6 text-left transition-colors ${
+      className={`group flex h-full w-full flex-col items-stretch gap-4 border bg-white p-5 sm:p-6 text-left transition-colors ${
         active
           ? "border-brand"
           : "border-fg-faint/40 hover:border-fg"

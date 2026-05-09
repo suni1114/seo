@@ -80,49 +80,79 @@ export function ResultClient() {
       <Container>
         <HeroIntro>
           <ResultHeader url={data.url} scannedAt={data.scannedAt} />
-
-          <section aria-label="종합 점수" className="mt-10 sm:mt-14">
-            <div className="mx-auto flex max-w-2xl flex-col items-center rounded-3xl border border-fg-faint/30 bg-white px-6 py-10 sm:px-12 sm:py-14 text-center">
-              <div className="flex w-full flex-col items-center">
-                <p className="text-xs uppercase tracking-widest text-fg-subtle">종합 점수</p>
-                <div className="mt-6 sm:hidden">
-                  <ScoreGauge score={data.overall.score} grade={data.overall.grade} size={180} />
-                </div>
-                <div className="mt-6 hidden sm:block">
-                  <ScoreGauge score={data.overall.score} grade={data.overall.grade} size={260} />
-                </div>
-                <p className="mt-6 text-sm text-fg-muted">
-                  가중 평균 · 6개 카테고리 · {totalItems}개 항목
-                </p>
-                <p className="mt-1 text-xs text-fg-subtle">검사 시각 {formattedScannedAt}</p>
-                <dl className="mt-8 grid grid-cols-3 gap-6 sm:gap-12 text-center">
-                  <div>
-                    <dt className="text-[11px] uppercase tracking-widest text-fg-subtle">양호</dt>
-                    <dd className="mt-1 text-2xl sm:text-3xl font-black tracking-tight text-success">{passCount}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-[11px] uppercase tracking-widest text-fg-subtle">주의</dt>
-                    <dd className="mt-1 text-2xl sm:text-3xl font-black tracking-tight text-warning">{warnCount}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-[11px] uppercase tracking-widest text-fg-subtle">위험</dt>
-                    <dd className="mt-1 text-2xl sm:text-3xl font-black tracking-tight text-danger">{failCount}</dd>
-                  </div>
-                </dl>
-              </div>
-            </div>
-          </section>
         </HeroIntro>
 
-        <section aria-label="카테고리 점수" className="mt-12 sm:mt-16">
-          <div className="text-center sm:text-left">
-            <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-fg">카테고리별 점수</h2>
-            <p className="mt-2 text-sm text-fg-muted">카드를 누르면 아래 상세 탭으로 이동합니다.</p>
-          </div>
+        <section
+          aria-label="진단 점수"
+          className="mt-10 grid grid-cols-1 gap-6 sm:mt-14 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-8 lg:items-stretch"
+        >
+          {/* 좌측: 종합 점수 카드 */}
+          <RevealOnScroll>
+            <div className="flex h-full flex-col items-center justify-center border border-fg-faint/30 bg-white px-6 py-8 sm:px-8 sm:py-10 text-center">
+              <p className="text-xs uppercase tracking-widest text-fg-subtle">
+                종합 점수
+              </p>
+              <div className="mt-6 sm:hidden">
+                <ScoreGauge
+                  score={data.overall.score}
+                  grade={data.overall.grade}
+                  size={180}
+                />
+              </div>
+              <div className="mt-6 hidden sm:block lg:hidden">
+                <ScoreGauge
+                  score={data.overall.score}
+                  grade={data.overall.grade}
+                  size={240}
+                />
+              </div>
+              <div className="mt-6 hidden lg:block">
+                <ScoreGauge
+                  score={data.overall.score}
+                  grade={data.overall.grade}
+                  size={200}
+                />
+              </div>
+              <p className="mt-6 text-sm text-fg-muted">
+                가중 평균 · 6개 카테고리 · {totalItems}개 항목
+              </p>
+              <p className="mt-1 text-xs text-fg-subtle">
+                검사 시각 {formattedScannedAt}
+              </p>
+              <dl className="mt-8 grid w-full grid-cols-3 gap-3 text-center sm:gap-6">
+                <div>
+                  <dt className="text-[11px] uppercase tracking-widest text-fg-subtle">
+                    양호
+                  </dt>
+                  <dd className="mt-1 text-2xl font-black tracking-tight text-success sm:text-3xl">
+                    {passCount}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[11px] uppercase tracking-widest text-fg-subtle">
+                    주의
+                  </dt>
+                  <dd className="mt-1 text-2xl font-black tracking-tight text-warning sm:text-3xl">
+                    {warnCount}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[11px] uppercase tracking-widest text-fg-subtle">
+                    위험
+                  </dt>
+                  <dd className="mt-1 text-2xl font-black tracking-tight text-danger sm:text-3xl">
+                    {failCount}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </RevealOnScroll>
+
+          {/* 우측: 카테고리 그리드 */}
           <StaggerChildren
-            stagger={0.08}
-            y={32}
-            className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+            stagger={0.06}
+            y={24}
+            className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3"
           >
             {data.categories.map((c) => (
               <CategoryCard
