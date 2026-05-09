@@ -47,7 +47,7 @@ export function ShowcaseBreak() {
       >
         <div className="relative h-full w-full">
           <Image
-            src="/images/showcase-band.png"
+            src="/images/showcase-band.webp"
             alt=""
             fill
             unoptimized

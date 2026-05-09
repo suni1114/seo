@@ -9,7 +9,7 @@ export function Footer() {
           <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
             <div>
               <Image
-                src="/brand/dad-logo-footer.png"
+                src="/brand/dad-logo-footer.webp"
                 alt="디애드"
                 width={155}
                 height={50}

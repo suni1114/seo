@@ -12,22 +12,22 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   icons: {
     icon: [
-      { url: "/brand/favicon.png", type: "image/png", sizes: "32x32" },
+      { url: "/brand/favicon.webp", type: "image/webp", sizes: "32x32" },
     ],
-    apple: "/brand/favicon.png",
+    apple: "/brand/favicon.webp",
   },
   openGraph: {
     type: "website",
     locale: "ko_KR",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: [{ url: "/images/og.png", width: 1536, height: 1024 }],
+    images: [{ url: "/images/og.webp", width: 1536, height: 1024 }],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ["/images/og.png"],
+    images: ["/images/og.webp"],
   },
 };
 

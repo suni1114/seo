@@ -24,7 +24,7 @@ export function HeroVisualBand() {
         >
           <div className="relative h-full w-full">
             <Image
-              src="/images/hero.png"
+              src="/images/hero.webp"
               alt=""
               fill
               priority

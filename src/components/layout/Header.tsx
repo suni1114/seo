@@ -13,7 +13,7 @@ export function Header() {
             aria-label="디애드 홈"
           >
             <Image
-              src="/brand/dad-logo.png"
+              src="/brand/dad-logo.webp"
               alt="디애드"
               width={100}
               height={33}

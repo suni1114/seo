@@ -25,42 +25,42 @@ const TESTIMONIALS = [
       "검색해도 우리 회사가 안 떠요. 도메인 등록한 지 한참인데, 정작 우리 이름을 검색하면 첫 페이지에도 안 보입니다.",
     surname: "김",
     role: "1인 창업자",
-    avatar: "/profiles/avatar-1.png",
+    avatar: "/profiles/avatar-1.webp",
   },
   {
     quote:
       "ChatGPT한테 우리 분야 서비스 추천해달라고 하면 다른 회사만 알려주더라고요. AI 검색 시대라는데, 우리만 빠져있는 느낌이에요.",
     surname: "박",
     role: "마케팅 매니저",
-    avatar: "/profiles/avatar-2.png",
+    avatar: "/profiles/avatar-2.webp",
   },
   {
     quote:
       "블로그 글을 매주 한 편씩 1년 넘게 썼어요. 그런데 유입 데이터를 보면 처음과 거의 같습니다. 어디서부터 잘못된 건지 모르겠어요.",
     surname: "이",
     role: "콘텐츠 에디터",
-    avatar: "/profiles/avatar-3.png",
+    avatar: "/profiles/avatar-3.webp",
   },
   {
     quote:
       "AEO·GEO가 중요하다는 말은 자꾸 듣는데, 검색해봐도 글마다 답이 달라요. 결국 우리 사이트엔 뭘 적용해야 하는지 갈피가 안 잡힙니다.",
     surname: "최",
     role: "그로스 매니저",
-    avatar: "/profiles/avatar-4.png",
+    avatar: "/profiles/avatar-4.webp",
   },
   {
     quote:
       "같은 키워드로 검색하면 경쟁사는 첫 줄에 뜨는데, 우리는 흔적도 없어요. 비슷한 사이트인데 뭘 다르게 하고 있는지 정말 궁금합니다.",
     surname: "정",
     role: "스타트업 대표",
-    avatar: "/profiles/avatar-5.png",
+    avatar: "/profiles/avatar-5.webp",
   },
   {
     quote:
       "디자인 리뉴얼하고 한 달 만에 자연 유입이 절반으로 줄었습니다. 개발자도 마케팅도 원인을 못 찾고 있어서, 매일 대시보드만 들여다보고 있어요.",
     surname: "한",
     role: "브랜드 매니저",
-    avatar: "/profiles/avatar-6.png",
+    avatar: "/profiles/avatar-6.webp",
   },
 ] as const;
 

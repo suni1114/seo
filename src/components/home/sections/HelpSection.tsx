@@ -11,22 +11,22 @@ const SERVICES = [
   {
     title: "기술 SEO 컨설팅",
     body: "robots.txt, sitemap.xml, 캐노니컬, 스키마, 인덱싱 차단까지. 검색엔진이 우리 사이트를 제대로 읽고 이해할 수 있도록 구조와 시그널을 처음부터 다시 정비합니다.",
-    image: "/images/service-tech.png",
+    image: "/images/service-tech.webp",
   },
   {
     title: "AEO·GEO 최적화",
     body: "ChatGPT·Perplexity 같은 AI 검색이 우리를 인용하도록, 구글 답변 박스에 채택되도록. FAQ 스키마, 정의 문장, 인용 가능한 구조로 콘텐츠를 다시 설계합니다.",
-    image: "/images/service-aeogeo.png",
+    image: "/images/service-aeogeo.webp",
   },
   {
     title: "콘텐츠 전략·작성",
     body: "방문자가 실제로 검색하는 키워드를 발견하고, 의도에 맞춰 콘텐츠 캘린더를 짜고, 직접 작성·편집까지. 검색 노출과 전환 두 가지를 동시에 잡습니다.",
-    image: "/images/service-content.png",
+    image: "/images/service-content.webp",
   },
   {
     title: "성능·접근성 개선",
     body: "LCP·INP·CLS 등 핵심 웹 지표가 기준선을 넘도록 최적화하고, WCAG 기준에 맞춰 키보드·스크린리더 사용자도 동일한 경험을 받도록 사이트를 다듬습니다.",
-    image: "/images/service-perf.png",
+    image: "/images/service-perf.webp",
   },
 ] as const;
 
