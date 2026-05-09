@@ -11,7 +11,6 @@ import { Tabs, TabList, Tab, TabPanel } from "@/components/tabs/Tabs";
 import HeroIntro from "@/components/animations/HeroIntro";
 import RevealOnScroll from "@/components/animations/RevealOnScroll";
 import StaggerChildren from "@/components/animations/StaggerChildren";
-import FloatingObject from "@/components/animations/FloatingObject";
 import { buildMockResult } from "@/lib/mock";
 import { getGrade } from "@/lib/score";
 
@@ -83,63 +82,8 @@ export function ResultClient() {
           <ResultHeader url={data.url} scannedAt={data.scannedAt} />
 
           <section aria-label="종합 점수" className="mt-10 sm:mt-14">
-            <div className="relative mx-auto flex max-w-2xl flex-col items-center overflow-hidden rounded-3xl border border-fg-faint/30 bg-white px-6 py-10 sm:px-12 sm:py-14 text-center">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-0"
-              >
-                <FloatingObject
-                  className="absolute left-6 top-6 sm:left-10 sm:top-10"
-                  duration={9}
-                  curviness={1.4}
-                  waypoints={[
-                    { x: 0, y: 0 },
-                    { x: 22, y: -18 },
-                    { x: 8, y: -34 },
-                    { x: -18, y: -22 },
-                    { x: -10, y: 6 },
-                    { x: 0, y: 0 },
-                  ]}
-                >
-                  <span className="block h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-warning/70" />
-                </FloatingObject>
-
-                <FloatingObject
-                  className="absolute right-6 top-8 sm:right-10 sm:top-12 hidden sm:block"
-                  duration={11}
-                  delay={0.6}
-                  curviness={1.6}
-                  waypoints={[
-                    { x: 0, y: 0 },
-                    { x: -24, y: 14 },
-                    { x: -10, y: 38 },
-                    { x: 18, y: 28 },
-                    { x: 14, y: -8 },
-                    { x: 0, y: 0 },
-                  ]}
-                >
-                  <span className="block h-5 w-5 rounded-full border-2 border-success/70" />
-                </FloatingObject>
-
-                <FloatingObject
-                  className="absolute right-8 bottom-10 sm:right-14 sm:bottom-14 hidden sm:block"
-                  duration={12}
-                  delay={1.2}
-                  curviness={1.5}
-                  waypoints={[
-                    { x: 0, y: 0 },
-                    { x: -18, y: -22 },
-                    { x: -34, y: -8 },
-                    { x: -22, y: 18 },
-                    { x: 4, y: 20 },
-                    { x: 0, y: 0 },
-                  ]}
-                >
-                  <span className="block h-1.5 w-7 rounded-full bg-brand/40" />
-                </FloatingObject>
-              </div>
-
-              <div className="relative z-10 flex w-full flex-col items-center">
+            <div className="mx-auto flex max-w-2xl flex-col items-center rounded-3xl border border-fg-faint/30 bg-white px-6 py-10 sm:px-12 sm:py-14 text-center">
+              <div className="flex w-full flex-col items-center">
                 <p className="text-xs uppercase tracking-widest text-fg-subtle">종합 점수</p>
                 <div className="mt-6 sm:hidden">
                   <ScoreGauge score={data.overall.score} grade={data.overall.grade} size={180} />

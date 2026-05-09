@@ -6,11 +6,12 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import RevealOnScroll from "@/components/animations/RevealOnScroll";
 
 const HEADLINE_WORDS = [
-  "지금",
-  "진단을",
-  "시작하거나,",
-  "바로",
-  "문의하세요.",
+  "고민만",
+  "쌓아두지",
+  "말고,",
+  "일단",
+  "측정해",
+  "보세요.",
 ] as const;
 
 function HeadlineReveal() {
@@ -67,7 +68,7 @@ export function CtaBanner() {
 
           <RevealOnScroll delay={0.15}>
             <p className="mx-auto mt-6 max-w-xl break-keep leading-relaxed text-white/85">
-              URL 한 줄로 시작하고, 결과가 나오면 함께 다음 단계를 그립니다.
+              URL 한 줄로 시작합니다. 결과가 나오면 함께 다음 단계를 그립니다.
             </p>
           </RevealOnScroll>
 

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 
@@ -8,20 +9,19 @@ export function Header() {
         <div className="flex h-16 sm:h-20 items-center justify-between">
           <Link
             href="/"
-            className="inline-flex items-baseline gap-2 text-fg hover:text-brand transition-colors"
-            aria-label="d-ad SEO 진단 홈"
+            className="inline-flex items-center"
+            aria-label="d-ad 홈"
           >
-            <span className="text-base sm:text-lg font-black tracking-tight text-fg">
-              d-ad
-            </span>
-            <span className="text-xs sm:text-sm font-bold text-fg-subtle tracking-wide uppercase">
-              SEO 진단
-            </span>
+            <Image
+              src="/brand/dad-logo.png"
+              alt="d-ad"
+              width={100}
+              height={33}
+              priority
+              className="h-7 w-auto sm:h-8"
+            />
           </Link>
           <div className="flex items-center gap-4">
-            <span className="hidden lg:inline text-xs text-fg-subtle tracking-wide uppercase">
-              Measure. Improve. Repeat.
-            </span>
             <Link
               href="/#contact"
               className="hidden lg:inline-flex items-center justify-center rounded-full h-10 px-5 text-sm font-bold border border-fg-faint/40 text-fg hover:border-brand hover:text-brand transition-colors focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2"

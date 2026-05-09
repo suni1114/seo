@@ -34,12 +34,10 @@
 
   /* === Typography === */
   --font-sans:
-    var(--font-pretendard), "Pretendard Variable", "Pretendard",
-    "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
-    "Malgun Gothic", "맑은 고딕", Arial, sans-serif;
+    "Helvetica Neue", Helvetica, Arial, "Apple SD Gothic Neo", "Malgun Gothic",
+    "맑은 고딕", sans-serif;
   --font-display:
-    var(--font-pretendard), "Pretendard Variable", "Helvetica Neue", "Helvetica",
-    "Apple SD Gothic Neo", sans-serif;
+    "Helvetica Neue", Helvetica, Arial, "Apple SD Gothic Neo", sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
   /* === Type scale === */
@@ -98,6 +96,8 @@
   html {
     word-break: keep-all;
     line-break: strict;
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
   }
 
   body {
@@ -164,6 +164,17 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
   }
 }
 

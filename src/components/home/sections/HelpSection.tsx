@@ -10,31 +10,32 @@ import StaggerChildren from "@/components/animations/StaggerChildren";
 const SERVICES = [
   {
     title: "기술 SEO 컨설팅",
-    body: "사이트 구조·인덱싱·성능 진단과 개선.",
+    body: "robots.txt, sitemap.xml, 캐노니컬, 스키마, 인덱싱 차단까지. 검색엔진이 우리 사이트를 제대로 읽고 이해할 수 있도록 구조와 시그널을 처음부터 다시 정비합니다.",
     image: "/images/service-tech.png",
   },
   {
     title: "AEO·GEO 최적화",
-    body: "AI 검색 시대의 답변 후보가 되는 콘텐츠 설계.",
+    body: "ChatGPT·Perplexity 같은 AI 검색이 우리를 인용하도록, 구글 답변 박스에 채택되도록. FAQ 스키마, 정의 문장, 인용 가능한 구조로 콘텐츠를 다시 설계합니다.",
     image: "/images/service-aeogeo.png",
   },
   {
     title: "콘텐츠 전략·작성",
-    body: "검색 의도 기반 키워드 매핑부터 작성까지.",
+    body: "방문자가 실제로 검색하는 키워드를 발견하고, 의도에 맞춰 콘텐츠 캘린더를 짜고, 직접 작성·편집까지. 검색 노출과 전환 두 가지를 동시에 잡습니다.",
     image: "/images/service-content.png",
   },
   {
     title: "성능·접근성 개선",
-    body: "Core Web Vitals 와 WCAG 기준 충족.",
+    body: "LCP·INP·CLS 등 핵심 웹 지표가 기준선을 넘도록 최적화하고, WCAG 기준에 맞춰 키보드·스크린리더 사용자도 동일한 경험을 받도록 사이트를 다듬습니다.",
     image: "/images/service-perf.png",
   },
 ] as const;
 
 const HEADLINE_WORDS = [
-  "측정은",
-  "시작일 뿐,",
-  "실행은",
-  "함께합니다.",
+  "결과가",
+  "안",
+  "좋다고,",
+  "걱정하지",
+  "마세요.",
 ] as const;
 
 function HeadlineReveal() {
@@ -86,7 +87,7 @@ export function HelpSection() {
   return (
     <section className="bg-bg py-24 sm:py-32">
       <Container>
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="mx-auto max-w-5xl text-center">
           <RevealOnScroll>
             <p className="text-xs uppercase tracking-[0.2em] text-fg-subtle">
               NEXT
@@ -97,19 +98,16 @@ export function HelpSection() {
 
           <RevealOnScroll delay={0.1}>
             <p className="mt-4 break-keep leading-relaxed text-fg-muted">
-              진단 결과가 빨간색으로 가득해도 괜찮습니다. d-ad 가 검색 노출
-              개선부터 콘텐츠 제작, 기술 SEO 구현까지 함께합니다.
+              진단은 시작일 뿐. d-ad가 검색 노출 개선부터 콘텐츠 제작, 기술 SEO
+              구현까지 함께합니다.
             </p>
           </RevealOnScroll>
         </div>
 
-        <StaggerChildren className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:gap-10">
+        <StaggerChildren className="mt-16 grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-12 lg:gap-16">
           {SERVICES.map((service) => (
-            <article
-              key={service.title}
-              className="group rounded-[2rem] border border-fg-faint/30 bg-bg p-8 transition-colors hover:border-fg sm:p-10"
-            >
-              <div className="relative mb-8 aspect-[4/3] overflow-hidden rounded-3xl bg-bg-soft">
+            <article key={service.title} className="group text-left">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-bg-soft">
                 <Image
                   src={service.image}
                   alt=""
@@ -119,12 +117,14 @@ export function HelpSection() {
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
-              <h3 className="text-2xl font-black tracking-tight text-fg sm:text-3xl">
-                {service.title}
-              </h3>
-              <p className="mt-4 break-keep text-base leading-relaxed text-fg-muted sm:text-lg">
-                {service.body}
-              </p>
+              <div className="mt-8 max-w-xl">
+                <h3 className="text-2xl font-black tracking-tight text-fg sm:text-3xl">
+                  {service.title}
+                </h3>
+                <p className="mt-4 break-keep text-base leading-relaxed text-fg-muted sm:text-lg">
+                  {service.body}
+                </p>
+              </div>
             </article>
           ))}
         </StaggerChildren>

@@ -20,7 +20,7 @@ const CARDS = [
   {
     short: "GEO",
     title: "AI 검색 최적화",
-    body: "ChatGPT·Perplexity 인용 가능성.",
+    body: "ChatGPT·Claude·Gemini·Perplexity 인용 가능성.",
     chips: ["llms.txt", "인용성", "브랜드 멘션"],
   },
   {
@@ -53,7 +53,7 @@ export function WhatSection() {
               MEASURE
             </p>
             <h2 className="mt-4 break-keep text-3xl font-black tracking-tight text-fg sm:text-5xl">
-              한 번에 6개 영역, 동시에 측정합니다.
+              모르고 지나친 6가지, 한 번에 점검합니다.
             </h2>
             <p className="mt-4 break-keep text-fg-muted">
               검색·답변·AI 검색까지. 마케터가 챙겨야 할 모든 영역.
@@ -65,7 +65,7 @@ export function WhatSection() {
           {CARDS.map((card) => (
             <article
               key={card.short}
-              className="rounded-3xl border border-fg-faint/30 bg-white p-6 sm:p-8"
+              className="border border-fg-faint/30 bg-white p-6 sm:p-8"
             >
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand">
                 {card.short}
@@ -78,7 +78,7 @@ export function WhatSection() {
                 {card.chips.map((chip) => (
                   <li key={chip}>
                     <span className="inline-flex items-center rounded-full border border-fg-faint/40 px-2.5 py-1 text-[11px] text-fg-muted">
-                      {chip}
+                      #{chip}
                     </span>
                   </li>
                 ))}

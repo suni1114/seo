@@ -52,7 +52,17 @@ export function UrlForm() {
       className="mx-auto w-full max-w-2xl"
       aria-label="진단할 URL 입력"
     >
-      <div className="flex flex-col gap-3 sm:flex-row sm:gap-3">
+      <div
+        className="
+          flex items-center gap-2 rounded-pill border-2 border-fg-faint/40
+          bg-white pl-2 pr-2 py-2 shadow-[0_2px_24px_rgba(15,15,15,0.06)]
+          transition-all
+          focus-within:border-brand
+          focus-within:shadow-[0_4px_32px_rgba(27,66,222,0.18)]
+          focus-within:ring-4 focus-within:ring-brand/15
+          sm:pl-3 sm:pr-3
+        "
+      >
         <label htmlFor={inputId} className="sr-only">
           진단할 웹사이트 URL
         </label>
@@ -72,36 +82,34 @@ export function UrlForm() {
           aria-describedby={error ? errorId : undefined}
           disabled={submitting}
           className="
-            h-14 min-w-0 flex-1 rounded-pill border border-fg-faint/40
-            bg-white px-6 text-base text-fg
+            h-12 min-w-0 flex-1 bg-transparent px-3 text-base text-fg
             placeholder:text-fg-faint
-            focus:border-brand focus:outline-2 focus:outline-brand/40
+            focus:outline-none
             disabled:opacity-60
-            sm:h-16 sm:px-8 sm:text-lg
-            transition-colors
+            sm:h-14 sm:px-5 sm:text-lg
           "
         />
         <button
           type="submit"
           disabled={submitting}
           className="
-            inline-flex h-14 items-center justify-center gap-2
-            whitespace-nowrap rounded-pill bg-brand px-8
-            text-base font-bold text-white
+            inline-flex h-12 shrink-0 items-center justify-center gap-1.5
+            whitespace-nowrap rounded-pill bg-brand px-5
+            text-sm font-bold text-white
             hover:bg-brand-deep
-            focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand
+            focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
             active:translate-y-px
             disabled:cursor-not-allowed disabled:opacity-70
-            sm:h-16 sm:px-10
+            sm:h-14 sm:px-7 sm:text-base
             transition-colors
           "
         >
-          <span>{submitting ? "이동 중…" : "진단 시작"}</span>
+          <span>{submitting ? "이동 중…" : "진단"}</span>
           {!submitting && (
             <svg
               aria-hidden="true"
-              width="18"
-              height="18"
+              width="16"
+              height="16"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
