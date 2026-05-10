@@ -8,6 +8,7 @@ import { getCached, setCached } from "./cache";
 import { hashUrl } from "./hash";
 import { fetchPage, fetchTextOptional, FetchError } from "./fetcher";
 import { parseDocument } from "./parser";
+import { fetchPSIData } from "./psi";
 import { ALL_CATEGORIES, ALL_CHECKS } from "./registry";
 import { computeCategoryScore, computeOverallScore } from "./score";
 import type { CheckContext, ParsedDoc } from "./types";
@@ -145,13 +146,13 @@ export async function runDiagnose(rawUrl: string): Promise<DiagnosticResult> {
       return failure;
     }
     const finalUrlObj = new URL(fetched.finalUrl);
-    const robotsRes = await fetchTextOptional(
-      new URL("/robots.txt", finalUrlObj).toString(),
-    );
-    const llmsRes = await fetchTextOptional(
-      new URL("/llms.txt", finalUrlObj).toString(),
-    );
-    const doc = parseDocument(fetched.html, finalUrlObj);
+    const docParsed = parseDocument(fetched.html, finalUrlObj);
+    const [robotsRes, llmsRes, psiData] = await Promise.all([
+      fetchTextOptional(new URL("/robots.txt", finalUrlObj).toString()),
+      fetchTextOptional(new URL("/llms.txt", finalUrlObj).toString()),
+      fetchPSIData(fetched.finalUrl),
+    ]);
+    const doc = docParsed;
 
     const ctx: CheckContext = {
       url,
@@ -164,6 +165,7 @@ export async function runDiagnose(rawUrl: string): Promise<DiagnosticResult> {
       fetchTimeMs: fetched.fetchTimeMs,
       robotsTxt: robotsRes && robotsRes.status === 200 ? robotsRes.text : null,
       llmsTxt: llmsRes,
+      psi: psiData,
     };
 
     const categories: CategoryScore[] = ALL_CATEGORIES.map((catDef) => {
@@ -216,6 +218,8 @@ export async function runDiagnose(rawUrl: string): Promise<DiagnosticResult> {
     };
   } catch (err) {
     result = buildFailureResult(url, err);
+    setCached(key, result);
+    return result;
   }
 
   setCached(key, result);

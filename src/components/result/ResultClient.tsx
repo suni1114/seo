@@ -175,7 +175,7 @@ export function ResultClient({ result }: ResultClientProps) {
                     <span className="inline-flex items-baseline gap-1.5">
                       <span>{c.label}</span>
                       <span className="text-xs font-bold opacity-60">
-                        {c.score}
+                        {c.items.length}
                       </span>
                     </span>
                   </Tab>

@@ -155,6 +155,59 @@ export interface ParsedDoc {
   bodyLastTwentyHtml: string;
 }
 
+export type PSIStrategy = "mobile" | "desktop";
+
+export type PSICategory = "FAST" | "AVERAGE" | "SLOW" | "UNKNOWN";
+
+export interface PSIMetric {
+  numericValue: number | null;
+  category: PSICategory;
+}
+
+export interface PSIResultField {
+  lcp: PSIMetric | null;
+  inp: PSIMetric | null;
+  cls: PSIMetric | null;
+  fcp: PSIMetric | null;
+  ttfb: PSIMetric | null;
+  overall: PSICategory | null;
+}
+
+export interface PSIResultLab {
+  performanceScore: number | null;
+  accessibilityScore: number | null;
+  seoScore: number | null;
+  bestPracticesScore: number | null;
+  lcpMs: number | null;
+  clsScore: number | null;
+  tbtMs: number | null;
+  fcpMs: number | null;
+  speedIndex: number | null;
+}
+
+export interface PSIResult {
+  strategy: PSIStrategy;
+  fetchedAt: string;
+  field: PSIResultField;
+  lab: PSIResultLab;
+  warnings?: string[];
+}
+
+export interface PSIError {
+  strategy: PSIStrategy;
+  reason: string;
+  code?: string;
+}
+
+export type PSIOutcome =
+  | { ok: true; result: PSIResult }
+  | { ok: false; error: PSIError };
+
+export interface PSIData {
+  mobile: PSIOutcome;
+  desktop: PSIOutcome;
+}
+
 export interface CheckContext {
   url: string;
   parsedUrl: URL;
@@ -166,6 +219,7 @@ export interface CheckContext {
   fetchTimeMs: number;
   robotsTxt: string | null;
   llmsTxt: { status: number; text: string } | null;
+  psi: PSIData;
 }
 
 export interface CheckDefinition {

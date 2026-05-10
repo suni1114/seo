@@ -69,8 +69,8 @@ export function ShowcaseBreak() {
               측정부터 합니다.
             </h2>
             <p className="mt-6 max-w-md break-keep text-base font-medium leading-relaxed text-white sm:text-lg">
-              60+ 항목을 60초 안에 점검합니다. 어디가 새고 있는지, 무엇부터
-              고쳐야 하는지 — 한 화면에서 확인하세요.
+              6개 영역 106개 항목을 자동으로 점검합니다. 어디가 새고 있는지,
+              무엇부터 고쳐야 하는지 — 한 화면에서 확인하세요.
             </p>
           </div>
         </RevealOnScroll>

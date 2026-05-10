@@ -1,20 +1,22 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { startDiagnose } from "@/app/actions/diagnose";
 
-const STEPS = [
+type StepId = "fetch" | "parse" | "psi" | "rules" | "score";
+
+const STEPS: { id: StepId; label: string }[] = [
   { id: "fetch", label: "페이지 가져오는 중" },
   { id: "parse", label: "구조 분석 중" },
-  { id: "check", label: "항목별 점검 중" },
+  { id: "psi", label: "실측 성능 측정 중" },
+  { id: "rules", label: "항목별 점검 중" },
   { id: "score", label: "점수 산출 중" },
-  { id: "compose", label: "결과 구성 중" },
-] as const;
+];
 
-const MIN_DURATION_MS = 2400;
-const STEP_INTERVAL = 480;
+const PRE_STEP_MS = 2000;
+const POST_STEP_MS = 1000;
 
 export function DiagnoseClient() {
   const router = useRouter();
@@ -25,67 +27,93 @@ export function DiagnoseClient() {
     const trimmed = rawUrl.trim();
     if (!trimmed) return "";
     try {
-      const parsed = new URL(trimmed);
-      return parsed.toString();
+      return new URL(trimmed).toString();
     } catch {
       return "";
     }
   }, [rawUrl]);
 
-  const [stepIndex, setStepIndex] = useState(0);
+  const [stepIdx, setStepIdx] = useState(0);
   const [done, setDone] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const triggered = useRef(false);
 
   useEffect(() => {
-    if (!safeUrl) {
-      router.replace("/");
-    }
+    if (!safeUrl) router.replace("/");
   }, [safeUrl, router]);
 
   useEffect(() => {
-    if (!safeUrl || triggered.current) return;
-    triggered.current = true;
-    const startedAt = Date.now();
+    if (!safeUrl) return;
+    let cancelled = false;
+    const timers: ReturnType<typeof setTimeout>[] = [];
 
-    startDiagnose(safeUrl)
-      .then((res) => {
-        const elapsed = Date.now() - startedAt;
-        const remaining = Math.max(0, MIN_DURATION_MS - elapsed);
-        setTimeout(() => {
-          if (!res.ok) {
-            setErrorMsg(res.error ?? "진단 중 오류가 발생했습니다.");
-            return;
-          }
-          setDone(true);
-          router.replace(`/result?url=${encodeURIComponent(safeUrl)}`);
-        }, remaining);
+    // 초기화 — 같은 컴포넌트에서 URL이 변경되는 경우 cover
+    timers.push(
+      setTimeout(() => {
+        if (cancelled) return;
+        setStepIdx(0);
+        setDone(false);
+        setErrorMsg(null);
+      }, 0),
+    );
+
+    // 0 fetch → 2s 후 parse → 4s 후 psi (응답 대기)
+    timers.push(
+      setTimeout(() => {
+        if (!cancelled) setStepIdx(1);
+      }, PRE_STEP_MS),
+    );
+    timers.push(
+      setTimeout(() => {
+        if (!cancelled) setStepIdx(2);
+      }, PRE_STEP_MS * 2),
+    );
+
+    const minPsiArrival = new Promise<void>((resolve) =>
+      timers.push(setTimeout(() => resolve(), PRE_STEP_MS * 2)),
+    );
+
+    Promise.all([startDiagnose(safeUrl), minPsiArrival])
+      .then(([res]) => {
+        if (cancelled) return;
+        if (!res.ok) {
+          setErrorMsg(res.error ?? "진단 중 오류가 발생했습니다.");
+          return;
+        }
+        // 응답 도착: rules → score → navigate
+        setStepIdx(3);
+        timers.push(
+          setTimeout(() => {
+            if (cancelled) return;
+            setStepIdx(4);
+          }, POST_STEP_MS),
+        );
+        timers.push(
+          setTimeout(() => {
+            if (cancelled) return;
+            setDone(true);
+            router.replace(`/result?url=${encodeURIComponent(safeUrl)}`);
+          }, POST_STEP_MS * 2),
+        );
       })
       .catch((err) => {
+        if (cancelled) return;
         setErrorMsg(err instanceof Error ? err.message : "네트워크 오류");
       });
+
+    return () => {
+      cancelled = true;
+      timers.forEach(clearTimeout);
+    };
   }, [safeUrl, router]);
 
-  useEffect(() => {
-    if (!safeUrl || done || errorMsg) return;
-    if (stepIndex >= STEPS.length - 1) return;
-    const t = setTimeout(() => setStepIndex((i) => i + 1), STEP_INTERVAL);
-    return () => clearTimeout(t);
-  }, [stepIndex, safeUrl, done, errorMsg]);
+  if (!safeUrl) return null;
 
-  if (!safeUrl) {
-    return null;
-  }
-
-  const totalSteps = STEPS.length;
-  const completedSteps = Math.min(stepIndex, totalSteps - 1);
-  const currentStep = STEPS[Math.min(stepIndex, totalSteps - 1)];
-  const progressPct = done
+  const currentStep = STEPS[Math.min(stepIdx, STEPS.length - 1)];
+  const progressPct = errorMsg
     ? 100
-    : Math.min(
-        95,
-        Math.round(((completedSteps + 0.5) / totalSteps) * 100),
-      );
+    : done
+      ? 100
+      : Math.round(((stepIdx + 0.5) / STEPS.length) * 100);
 
   let displayHost = safeUrl;
   try {
@@ -144,7 +172,7 @@ export function DiagnoseClient() {
               aria-label="전체 진단 진행률"
             >
               <div
-                className="h-full bg-white transition-[width] duration-500 ease-out"
+                className="h-full bg-white transition-[width] duration-700 ease-out"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
@@ -173,9 +201,9 @@ export function DiagnoseClient() {
               <ol className="mt-10 space-y-3" aria-label="진단 단계">
                 {STEPS.map((step, idx) => {
                   const state =
-                    idx < stepIndex
+                    done || idx < stepIdx
                       ? "done"
-                      : idx === stepIndex
+                      : idx === stepIdx
                         ? "active"
                         : "pending";
                   return (

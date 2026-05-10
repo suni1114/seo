@@ -1,7 +1,7 @@
 import type { CheckDefinition, CheckOutput } from "../types";
 
 const STATIC_NOTE_SUFFIX = "(정적 분석 추정)";
-const LIGHTHOUSE_NOTE_SUFFIX = "(정밀 측정은 Lighthouse 권장)";
+const LIGHTHOUSE_NOTE_SUFFIX = "(정적 분석 한계)";
 
 export const a11yRules: CheckDefinition[] = [
   {

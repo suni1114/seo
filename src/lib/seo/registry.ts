@@ -7,6 +7,7 @@ import { geoRules } from "./rules/geo";
 import { geoExtraRules } from "./rules/geo-extra";
 import { performanceRules } from "./rules/performance";
 import { performanceExtraRules } from "./rules/performance-extra";
+import { perfPsiRules } from "./rules/perf-psi";
 import { a11yRules } from "./rules/accessibility";
 import { a11yExtraRules } from "./rules/accessibility-extra";
 import { contentRules } from "./rules/content";
@@ -21,6 +22,7 @@ export const ALL_CHECKS: CheckDefinition[] = [
   ...geoExtraRules,
   ...performanceRules,
   ...performanceExtraRules,
+  ...perfPsiRules,
   ...a11yRules,
   ...a11yExtraRules,
   ...contentRules,

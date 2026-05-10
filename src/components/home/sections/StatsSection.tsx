@@ -12,8 +12,8 @@ const STATS = [
   },
   {
     sub: "Checks",
-    end: 60,
-    suffix: "+",
+    end: 106,
+    suffix: "",
     label: "진단 항목",
   },
   {

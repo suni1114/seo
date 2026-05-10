@@ -1,7 +1,7 @@
 import type { CheckDefinition, CheckOutput } from "../types";
 
 const STATIC_SUFFIX = "(정적 분석 추정)";
-const LIGHTHOUSE_SUFFIX = "(정밀 측정은 Lighthouse 권장)";
+const LIGHTHOUSE_SUFFIX = "(정적 분석 한계)";
 
 export const performanceRules: CheckDefinition[] = [
   {
@@ -16,7 +16,7 @@ export const performanceRules: CheckDefinition[] = [
         return {
           status: "pass",
           message:
-            "이미지가 없어 LCP는 텍스트가 후보가 될 가능성이 높습니다 (정밀 측정은 Lighthouse 권장).",
+            "이미지가 없어 LCP는 텍스트가 후보가 될 가능성이 높습니다 (정적 분석 한계).",
         };
       }
       const firstImg = images[0];
