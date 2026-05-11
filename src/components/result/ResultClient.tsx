@@ -36,7 +36,7 @@ export function ResultClient({ result }: ResultClientProps) {
   const tabsSectionRef = useRef<HTMLDivElement | null>(null);
 
   const counts = useMemo(() => {
-    const acc = { pass: 0, warn: 0, fail: 0 };
+    const acc = { pass: 0, warn: 0, fail: 0, na: 0 };
     for (const cat of data.categories) {
       for (const it of cat.items) acc[it.status] += 1;
     }
@@ -57,6 +57,7 @@ export function ResultClient({ result }: ResultClientProps) {
   const passCount = counts.pass;
   const warnCount = counts.warn;
   const failCount = counts.fail;
+  const naCount = counts.na;
   const formattedScannedAt = (() => {
     try {
       return new Intl.DateTimeFormat("ko-KR", {
@@ -140,6 +141,11 @@ export function ResultClient({ result }: ResultClientProps) {
                   </dd>
                 </div>
               </dl>
+              {naCount > 0 && (
+                <p className="mt-4 text-xs text-fg-subtle">
+                  측정 불가 {naCount}개 항목은 점수 계산에서 제외됐습니다.
+                </p>
+              )}
             </div>
           </RevealOnScroll>
 
@@ -199,6 +205,7 @@ export function ResultClient({ result }: ResultClientProps) {
                 const passN = c.items.filter((it) => it.status === "pass").length;
                 const warnN = c.items.filter((it) => it.status === "warn").length;
                 const failN = c.items.filter((it) => it.status === "fail").length;
+                const naN = c.items.filter((it) => it.status === "na").length;
                 const filteredItems = c.items.filter((it) =>
                   activeStatuses.has(it.status)
                 );
@@ -231,6 +238,14 @@ export function ResultClient({ result }: ResultClientProps) {
                     count: failN,
                     activeClass: "bg-danger-soft text-danger border-danger/30",
                     dotClass: "bg-danger",
+                  },
+                  {
+                    status: "na",
+                    label: "측정 불가",
+                    count: naN,
+                    activeClass:
+                      "bg-bg-soft text-fg-subtle border-fg-faint/40",
+                    dotClass: "bg-fg-faint",
                   },
                 ];
                 return (

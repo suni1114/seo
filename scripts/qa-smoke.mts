@@ -33,10 +33,10 @@ async function main() {
           acc[it.status] += 1;
           return acc;
         },
-        { pass: 0, warn: 0, fail: 0 },
+        { pass: 0, warn: 0, fail: 0, na: 0 },
       );
       console.log(
-        `  ${cat.shortLabel.padEnd(12)} ${String(cat.score).padStart(3)} · pass ${counts.pass} / warn ${counts.warn} / fail ${counts.fail}`,
+        `  ${cat.shortLabel.padEnd(12)} ${String(cat.score).padStart(3)} · pass ${counts.pass} / warn ${counts.warn} / fail ${counts.fail} / na ${counts.na}`,
       );
     }
     // 실패/경고 항목 모두 노출 (검증용)
