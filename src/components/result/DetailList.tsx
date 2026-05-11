@@ -39,6 +39,17 @@ export function DetailList({ items }: DetailListProps) {
     { scope: ref, dependencies: [items] },
   );
 
+  if (items.length === 0) {
+    return (
+      <div className="rounded-3xl border border-fg-faint/30 bg-bg-soft py-12 px-6 text-center">
+        <p className="text-base font-bold text-fg">표시할 항목이 없습니다</p>
+        <p className="mt-2 text-sm text-fg-muted">
+          상단 필터에서 양호/주의/위험 중 하나 이상을 선택해주세요.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <ul ref={ref} className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       {items.map((item) => {

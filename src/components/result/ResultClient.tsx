@@ -11,7 +11,7 @@ import { Tabs, TabList, Tab, TabPanel } from "@/components/tabs/Tabs";
 import HeroIntro from "@/components/animations/HeroIntro";
 import RevealOnScroll from "@/components/animations/RevealOnScroll";
 import StaggerChildren from "@/components/animations/StaggerChildren";
-import type { DiagnosticResult } from "@/lib/types";
+import type { DiagnosticResult, DiagnosticStatus } from "@/lib/types";
 import { getGrade } from "@/lib/score";
 
 interface ResultClientProps {
@@ -22,6 +22,17 @@ export function ResultClient({ result }: ResultClientProps) {
   const data = result;
 
   const [tab, setTab] = useState<string>("seo");
+  const [activeStatuses, setActiveStatuses] = useState<Set<DiagnosticStatus>>(
+    () => new Set(["pass", "warn", "fail"])
+  );
+  const toggleStatus = (s: DiagnosticStatus) => {
+    setActiveStatuses((prev) => {
+      const next = new Set(prev);
+      if (next.has(s)) next.delete(s);
+      else next.add(s);
+      return next;
+    });
+  };
   const tabsSectionRef = useRef<HTMLDivElement | null>(null);
 
   const counts = useMemo(() => {
@@ -184,41 +195,111 @@ export function ResultClient({ result }: ResultClientProps) {
             </div>
 
             <div className="mt-8">
-              {data.categories.map((c) => (
-                <TabPanel key={c.key} value={c.key}>
-                  <header className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
-                    <div>
-                      <p className="text-xs uppercase tracking-wide text-fg-subtle">
-                        {c.shortLabel}
-                      </p>
-                      <h3 className="mt-1 text-2xl sm:text-3xl font-black tracking-tight text-fg">
-                        {c.label}
-                      </h3>
-                      <p className="mt-2 text-sm text-fg-muted max-w-2xl">
-                        {c.description}
-                      </p>
-                    </div>
-                    <div className="flex items-baseline gap-2 shrink-0">
-                      <span className="text-4xl sm:text-5xl font-black tracking-tight text-fg leading-none">
-                        {c.score}
+              {data.categories.map((c) => {
+                const passN = c.items.filter((it) => it.status === "pass").length;
+                const warnN = c.items.filter((it) => it.status === "warn").length;
+                const failN = c.items.filter((it) => it.status === "fail").length;
+                const filteredItems = c.items.filter((it) =>
+                  activeStatuses.has(it.status)
+                );
+                const chips: Array<{
+                  status: DiagnosticStatus;
+                  label: string;
+                  count: number;
+                  activeClass: string;
+                  dotClass: string;
+                }> = [
+                  {
+                    status: "pass",
+                    label: "양호",
+                    count: passN,
+                    activeClass:
+                      "bg-success-soft text-success border-success/30",
+                    dotClass: "bg-success",
+                  },
+                  {
+                    status: "warn",
+                    label: "주의",
+                    count: warnN,
+                    activeClass:
+                      "bg-warning-soft text-warning border-warning/30",
+                    dotClass: "bg-warning",
+                  },
+                  {
+                    status: "fail",
+                    label: "위험",
+                    count: failN,
+                    activeClass: "bg-danger-soft text-danger border-danger/30",
+                    dotClass: "bg-danger",
+                  },
+                ];
+                return (
+                  <TabPanel key={c.key} value={c.key}>
+                    <header className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+                      <div>
+                        <p className="text-xs uppercase tracking-wide text-fg-subtle">
+                          {c.shortLabel}
+                        </p>
+                        <h3 className="mt-1 text-2xl sm:text-3xl font-black tracking-tight text-fg">
+                          {c.label}
+                        </h3>
+                        <p className="mt-2 text-sm text-fg-muted max-w-2xl">
+                          {c.description}
+                        </p>
+                      </div>
+                      <div className="flex items-baseline gap-2 shrink-0">
+                        <span className="text-4xl sm:text-5xl font-black tracking-tight text-fg leading-none">
+                          {c.score}
+                        </span>
+                        <span className="text-sm text-fg-subtle">/ 100</span>
+                        <span className="ml-2 text-base font-black text-brand">
+                          {getGrade(c.score)}
+                        </span>
+                      </div>
+                    </header>
+                    <p className="mb-3 text-xs sm:text-sm text-fg-subtle">
+                      총{" "}
+                      <span className="font-bold text-fg">{c.items.length}</span>
+                      개 항목 검사 · 표시 중{" "}
+                      <span className="font-bold text-fg">
+                        {filteredItems.length}
                       </span>
-                      <span className="text-sm text-fg-subtle">/ 100</span>
-                      <span className="ml-2 text-base font-black text-brand">
-                        {getGrade(c.score)}
-                      </span>
+                      개
+                    </p>
+                    <div
+                      role="group"
+                      aria-label="상태 필터"
+                      className="mb-6 flex flex-wrap gap-2"
+                    >
+                      {chips.map((chip) => {
+                        const isActive = activeStatuses.has(chip.status);
+                        return (
+                          <button
+                            key={chip.status}
+                            type="button"
+                            aria-pressed={isActive}
+                            onClick={() => toggleStatus(chip.status)}
+                            className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs sm:text-sm font-bold transition-colors ${
+                              isActive
+                                ? chip.activeClass
+                                : "bg-white text-fg-faint border-fg-faint/50 opacity-50"
+                            }`}
+                          >
+                            <span
+                              className={`inline-block w-1.5 h-1.5 rounded-full ${chip.dotClass}`}
+                              aria-hidden="true"
+                            />
+                            <span>
+                              {chip.label} {chip.count}
+                            </span>
+                          </button>
+                        );
+                      })}
                     </div>
-                  </header>
-                  <p className="mb-4 text-xs sm:text-sm text-fg-subtle">
-                    총 <span className="font-bold text-fg">{c.items.length}</span>개 항목 검사 ·{" "}
-                    <span className="text-success font-bold">양호 {c.items.filter((it) => it.status === "pass").length}</span>
-                    {" / "}
-                    <span className="text-warning font-bold">주의 {c.items.filter((it) => it.status === "warn").length}</span>
-                    {" / "}
-                    <span className="text-danger font-bold">위험 {c.items.filter((it) => it.status === "fail").length}</span>
-                  </p>
-                  <DetailList items={c.items} />
-                </TabPanel>
-              ))}
+                    <DetailList items={filteredItems} />
+                  </TabPanel>
+                );
+              })}
             </div>
           </Tabs>
         </section>
