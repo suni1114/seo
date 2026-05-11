@@ -5,13 +5,9 @@ import { Container } from "@/components/ui/Container";
 import { gsap, useGSAP } from "@/lib/gsap";
 import RevealOnScroll from "@/components/animations/RevealOnScroll";
 
-const HEADLINE_WORDS = [
-  "고민만",
-  "쌓아두지",
-  "말고,",
-  "일단",
-  "측정해",
-  "보세요.",
+const HEADLINE_LINES = [
+  ["고민만", "쌓아두지", "말고,"],
+  ["일단", "측정해", "보세요."],
 ] as const;
 
 function HeadlineReveal() {
@@ -50,9 +46,17 @@ function HeadlineReveal() {
       ref={ref}
       className="break-keep text-3xl font-black tracking-tight text-white sm:text-5xl"
     >
-      {HEADLINE_WORDS.map((word, i) => (
-        <span key={i} data-word className="mr-[0.2em] inline-block">
-          {word}
+      {HEADLINE_LINES.map((line, lineIdx) => (
+        <span key={lineIdx} className="block">
+          {line.map((word, wordIdx) => (
+            <span
+              key={wordIdx}
+              data-word
+              className="mr-[0.2em] inline-block"
+            >
+              {word}
+            </span>
+          ))}
         </span>
       ))}
     </h2>

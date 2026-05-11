@@ -15,9 +15,9 @@ const wantedSans = localFont({
 });
 
 const SITE_TITLE =
-  "SEO·AEO·GEO 통합 진단 도구 — URL 한 줄로 60+ 항목 자동 점검 | 디애드";
+  "SEO·AEO·GEO 통합 진단 도구 — URL 한 줄로 100+ 항목 자동 점검 | 디애드";
 const SITE_DESCRIPTION =
-  "SEO·AEO·GEO·성능·접근성·콘텐츠 6개 영역 60+ 항목을 URL 한 줄로 무료 진단합니다. 검색·답변엔진·AI 노출에서 막힌 부분을 3초 만에 확인하고, 디애드와 함께 개선 로드맵을 설계해보세요. 지금 무료 진단을 시작하세요.";
+  "SEO·AEO·GEO·성능·접근성·콘텐츠 6개 영역을 100개 이상의 목록으로 상세하게 검사합니다. 검색·답변엔진·AI 노출에서 막힌 부분을 3초 만에 확인하고, 디애드와 함께 개선 로드맵을 설계해보세요. 지금 무료로 진단을 시작하세요.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
