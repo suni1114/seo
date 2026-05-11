@@ -41,6 +41,7 @@ export const aeoRules: CheckDefinition[] = [
     id: "aeo-faq",
     category: "aeo",
     label: "FAQ 스키마",
+    severity: "critical",
     defaultRecommendation:
       "주요 질문 3~6개를 JSON-LD FAQPage 스키마로 마크업하세요.",
     run: (ctx): CheckOutput => {
@@ -69,6 +70,7 @@ export const aeoRules: CheckDefinition[] = [
     id: "aeo-concise-answer",
     category: "aeo",
     label: "선두 한 줄 정의",
+    severity: "normal",
     defaultRecommendation:
       "첫 문단을 50~70자 한 문장 정의로 시작하면 스니펫 채택률이 높아집니다.",
     run: (ctx): CheckOutput => {
@@ -107,6 +109,7 @@ export const aeoRules: CheckDefinition[] = [
     id: "aeo-question-headings",
     category: "aeo",
     label: "질문형 헤딩",
+    severity: "normal",
     defaultRecommendation:
       '"무엇을", "어떻게", "왜" 같은 질문형 H2 2~4개를 추가하세요.',
     run: (ctx): CheckOutput => {
@@ -143,6 +146,7 @@ export const aeoRules: CheckDefinition[] = [
     id: "aeo-list",
     category: "aeo",
     label: "목록·표 스니펫",
+    severity: "normal",
     defaultRecommendation:
       "단계나 비교 정보는 ol/ul/table로 변환해 즉답 후보로 만드세요.",
     run: (ctx): CheckOutput => {
@@ -170,6 +174,7 @@ export const aeoRules: CheckDefinition[] = [
     id: "aeo-howto",
     category: "aeo",
     label: "HowTo 단계",
+    severity: "normal",
     defaultRecommendation:
       "각 단계를 H3 + 번호 + 1~2문장 설명으로 정리하고 HowTo 스키마를 적용하세요.",
     run: (ctx): CheckOutput => {
@@ -200,6 +205,7 @@ export const aeoRules: CheckDefinition[] = [
     id: "aeo-author",
     category: "aeo",
     label: "저자 표기",
+    severity: "normal",
     defaultRecommendation:
       "본문 상단에 저자명·소속·갱신일을 노출하면 신뢰도가 올라갑니다.",
     run: (ctx): CheckOutput => {
@@ -230,6 +236,7 @@ export const aeoRules: CheckDefinition[] = [
     id: "aeo-tldr",
     category: "aeo",
     label: "TL;DR 요약",
+    severity: "normal",
     defaultRecommendation:
       "스크롤 없이 보이는 영역에 3~5줄 요약 박스를 배치하세요.",
     run: (ctx): CheckOutput => {
@@ -258,6 +265,7 @@ export const aeoRules: CheckDefinition[] = [
     id: "aeo-entity",
     category: "aeo",
     label: "엔터티 명시",
+    severity: "normal",
     defaultRecommendation:
       "첫 등장 시 풀네임을 쓰고 위키데이터·공식 페이지로 외부 링크를 거세요.",
     run: (ctx): CheckOutput => {
@@ -306,6 +314,7 @@ export const aeoRules: CheckDefinition[] = [
     id: "aeo-citations",
     category: "aeo",
     label: "출처 인용",
+    severity: "normal",
     defaultRecommendation:
       "수치·인용에는 1차 출처 링크를 본문에 함께 노출하세요.",
     run: (ctx): CheckOutput => {

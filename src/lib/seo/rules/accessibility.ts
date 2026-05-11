@@ -8,6 +8,7 @@ export const a11yRules: CheckDefinition[] = [
     id: "a11y-alt",
     category: "accessibility",
     label: "이미지 대체 텍스트",
+    severity: "critical",
     defaultRecommendation:
       "장식용은 alt='', 의미 있는 이미지는 1문장 설명으로 채우세요.",
     run: (ctx): CheckOutput => {
@@ -42,6 +43,7 @@ export const a11yRules: CheckDefinition[] = [
     id: "a11y-contrast",
     category: "accessibility",
     label: "색 대비",
+    severity: "minor",
     defaultRecommendation:
       "텍스트/배경 대비를 최소 4.5:1, 큰 텍스트는 3:1 이상으로 맞추세요.",
     run: (ctx): CheckOutput => {
@@ -62,6 +64,7 @@ export const a11yRules: CheckDefinition[] = [
     id: "a11y-semantic",
     category: "accessibility",
     label: "시맨틱 마크업",
+    severity: "normal",
     defaultRecommendation:
       "header·nav·main·section·footer 같은 시맨틱 태그를 사용하세요.",
     run: (ctx): CheckOutput => {
@@ -91,6 +94,7 @@ export const a11yRules: CheckDefinition[] = [
     id: "a11y-focus",
     category: "accessibility",
     label: "포커스 표시",
+    severity: "minor",
     defaultRecommendation: ":focus-visible에 두께 2px 이상의 링을 적용하세요.",
     run: (ctx): CheckOutput => {
       const count = ctx.doc.outlineNoneCount;
@@ -116,6 +120,7 @@ export const a11yRules: CheckDefinition[] = [
     id: "a11y-aria",
     category: "accessibility",
     label: "ARIA 사용",
+    severity: "minor",
     defaultRecommendation:
       "기본 시맨틱 요소를 우선 사용하고 ARIA는 보조적으로만 추가하세요.",
     run: (ctx): CheckOutput => {
@@ -150,6 +155,7 @@ export const a11yRules: CheckDefinition[] = [
     id: "a11y-form-label",
     category: "accessibility",
     label: "폼 라벨",
+    severity: "critical",
     defaultRecommendation:
       "label 요소 또는 aria-label을 입력마다 명시적으로 연결하세요.",
     run: (ctx): CheckOutput => {
@@ -181,6 +187,7 @@ export const a11yRules: CheckDefinition[] = [
     id: "a11y-skip-link",
     category: "accessibility",
     label: "스킵 링크",
+    severity: "critical",
     defaultRecommendation:
       "키보드 포커스 시 노출되는 \"본문 바로가기\" 링크를 추가하세요.",
     run: (ctx): CheckOutput => {
@@ -197,6 +204,7 @@ export const a11yRules: CheckDefinition[] = [
     id: "a11y-language",
     category: "accessibility",
     label: "lang 속성",
+    severity: "critical",
     defaultRecommendation:
       "html에 lang='ko'를, 외국어 인용에는 별도 lang을 지정하세요.",
     run: (ctx): CheckOutput => {
@@ -220,6 +228,7 @@ export const a11yRules: CheckDefinition[] = [
     id: "a11y-motion",
     category: "accessibility",
     label: "동작 감소 옵션",
+    severity: "minor",
     defaultRecommendation:
       "@media (prefers-reduced-motion: reduce)에서 비필수 모션을 비활성화하세요.",
     run: (ctx): CheckOutput => {

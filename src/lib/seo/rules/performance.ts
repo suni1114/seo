@@ -8,6 +8,7 @@ export const performanceRules: CheckDefinition[] = [
     id: "perf-lcp",
     category: "performance",
     label: "LCP (최대 콘텐츠풀 페인트)",
+    severity: "normal",
     defaultRecommendation:
       "히어로 이미지를 우선 로드(preload)하고 서버 응답 시간을 단축하세요.",
     run: (ctx): CheckOutput => {
@@ -53,6 +54,7 @@ export const performanceRules: CheckDefinition[] = [
     id: "perf-inp",
     category: "performance",
     label: "INP (인터랙션 응답)",
+    severity: "normal",
     defaultRecommendation:
       "메인 스레드 블로킹 스크립트를 분할하고 이벤트 핸들러를 가볍게 유지하세요.",
     run: (ctx): CheckOutput => {
@@ -86,6 +88,7 @@ export const performanceRules: CheckDefinition[] = [
     id: "perf-cls",
     category: "performance",
     label: "CLS (시각 안정성)",
+    severity: "normal",
     defaultRecommendation:
       "이미지·iframe에 width/height 또는 aspect-ratio를 지정해 레이아웃 이동을 막으세요.",
     run: (ctx): CheckOutput => {
@@ -120,6 +123,7 @@ export const performanceRules: CheckDefinition[] = [
     id: "perf-image-weight",
     category: "performance",
     label: "이미지 용량",
+    severity: "normal",
     defaultRecommendation:
       "WebP/AVIF로 변환하고 Next/Image의 자동 리사이즈를 활용하세요.",
     run: (ctx): CheckOutput => {
@@ -161,6 +165,7 @@ export const performanceRules: CheckDefinition[] = [
     id: "perf-render-blocking",
     category: "performance",
     label: "렌더 차단 리소스",
+    severity: "normal",
     defaultRecommendation:
       "비핵심 CSS는 미디어 분할, JS는 defer/async로 처리하세요.",
     run: (ctx): CheckOutput => {
@@ -193,6 +198,7 @@ export const performanceRules: CheckDefinition[] = [
     id: "perf-cache",
     category: "performance",
     label: "캐시 헤더",
+    severity: "normal",
     defaultRecommendation:
       "정적 자산에 Cache-Control: public, max-age=31536000, immutable을 적용하세요.",
     run: (ctx): CheckOutput => {
@@ -225,6 +231,7 @@ export const performanceRules: CheckDefinition[] = [
     id: "perf-compression",
     category: "performance",
     label: "텍스트 압축",
+    severity: "normal",
     defaultRecommendation: "CDN/서버에서 Brotli 압축을 활성화하세요.",
     run: (ctx): CheckOutput => {
       const enc = (ctx.headers["content-encoding"] ?? "").toLowerCase();
@@ -246,6 +253,7 @@ export const performanceRules: CheckDefinition[] = [
     id: "perf-fonts",
     category: "performance",
     label: "폰트 로딩",
+    severity: "normal",
     defaultRecommendation:
       "next/font 또는 font-display: swap, preload, subset을 함께 사용하세요.",
     run: (ctx): CheckOutput => {
@@ -272,6 +280,7 @@ export const performanceRules: CheckDefinition[] = [
     id: "perf-third-party",
     category: "performance",
     label: "서드파티 스크립트",
+    severity: "normal",
     defaultRecommendation:
       "next/script의 strategy=lazyOnload나 afterInteractive로 옮기세요.",
     run: (ctx): CheckOutput => {
@@ -298,6 +307,7 @@ export const performanceRules: CheckDefinition[] = [
     id: "perf-mobile",
     category: "performance",
     label: "모바일 성능",
+    severity: "critical",
     defaultRecommendation:
       "모바일 우선으로 이미지·CSS·JS 양을 점검하고 라이트하우스 모바일 점수를 추적하세요.",
     run: (ctx): CheckOutput => {

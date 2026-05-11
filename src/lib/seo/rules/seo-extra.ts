@@ -6,6 +6,7 @@ export const seoExtraRules: CheckDefinition[] = [
     id: "seo-favicon",
     category: "seo",
     label: "파비콘",
+    severity: "normal",
     defaultRecommendation:
       "16x16, 32x32, 192x192 아이콘과 manifest를 최소 1개 이상 제공하세요.",
     run: (ctx): CheckOutput => {
@@ -26,6 +27,7 @@ export const seoExtraRules: CheckDefinition[] = [
     id: "seo-charset",
     category: "seo",
     label: "문자 인코딩",
+    severity: "normal",
     defaultRecommendation:
       "<meta charset=\"utf-8\"> 를 head 최상단에 선언하세요.",
     run: (ctx): CheckOutput => {
@@ -45,6 +47,7 @@ export const seoExtraRules: CheckDefinition[] = [
     id: "seo-doctype",
     category: "seo",
     label: "DOCTYPE 선언",
+    severity: "normal",
     defaultRecommendation:
       "<!DOCTYPE html> 선언을 문서 최상단에 추가하세요.",
     run: (ctx): CheckOutput => {
@@ -62,6 +65,7 @@ export const seoExtraRules: CheckDefinition[] = [
     id: "seo-https",
     category: "seo",
     label: "HTTPS 사용",
+    severity: "critical",
     defaultRecommendation:
       "사이트 전체를 HTTPS로 전환하고 HTTP 요청은 301 리다이렉트하세요.",
     run: (ctx): CheckOutput => {
@@ -78,6 +82,7 @@ export const seoExtraRules: CheckDefinition[] = [
     id: "seo-twitter-card",
     category: "seo",
     label: "Twitter 카드",
+    severity: "normal",
     defaultRecommendation:
       "twitter:card, twitter:title, twitter:description 메타 태그를 모두 설정하세요.",
     run: (ctx): CheckOutput => {
@@ -104,6 +109,7 @@ export const seoExtraRules: CheckDefinition[] = [
     id: "seo-favicon-multi",
     category: "seo",
     label: "파비콘 다중 사이즈",
+    severity: "minor",
     defaultRecommendation:
       "16x16, 32x32, 192x192, 512x512 등 다양한 사이즈의 아이콘이나 apple-touch-icon, web manifest를 제공하세요.",
     run: (ctx): CheckOutput => {
@@ -144,6 +150,7 @@ export const seoExtraRules: CheckDefinition[] = [
     id: "seo-meta-keywords",
     category: "seo",
     label: "meta keywords",
+    severity: "minor",
     defaultRecommendation:
       "Google이 무시하므로 meta keywords 태그는 제거하는 것이 좋습니다.",
     run: (ctx): CheckOutput => {
@@ -161,6 +168,7 @@ export const seoExtraRules: CheckDefinition[] = [
     id: "seo-meta-author",
     category: "seo",
     label: "meta author",
+    severity: "minor",
     defaultRecommendation:
       "<meta name=\"author\"> 또는 schema.org author 정보를 제공해 신뢰도를 높이세요.",
     run: (ctx): CheckOutput => {
@@ -180,6 +188,7 @@ export const seoExtraRules: CheckDefinition[] = [
     id: "seo-language-meta",
     category: "seo",
     label: "언어 선언 방식",
+    severity: "normal",
     defaultRecommendation:
       "deprecated된 http-equiv content-language 대신 html 태그의 lang 속성을 사용하세요.",
     run: (ctx): CheckOutput => {
@@ -202,6 +211,7 @@ export const seoExtraRules: CheckDefinition[] = [
     id: "seo-text-html-ratio",
     category: "seo",
     label: "텍스트/HTML 비율",
+    severity: "normal",
     defaultRecommendation:
       "본문 텍스트 비중을 8% 이상으로 유지하고, 불필요한 인라인 스크립트/스타일을 줄이세요.",
     run: (ctx): CheckOutput => {

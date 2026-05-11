@@ -6,6 +6,7 @@ export const contentExtraRules: CheckDefinition[] = [
     id: "content-paragraph-count",
     category: "content",
     label: "단락 개수",
+    severity: "normal",
     defaultRecommendation:
       "본문을 5개 이상의 단락으로 나눠 가독성을 확보하세요.",
     run: (ctx): CheckOutput => {
@@ -26,6 +27,7 @@ export const contentExtraRules: CheckDefinition[] = [
     id: "content-vocabulary-diversity",
     category: "content",
     label: "어휘 다양성",
+    severity: "normal",
     defaultRecommendation:
       "동일 표현을 줄이고 더 다양한 어휘를 시도해 보세요.",
     run: (ctx): CheckOutput => {
@@ -56,6 +58,7 @@ export const contentExtraRules: CheckDefinition[] = [
     id: "content-emphasis",
     category: "content",
     label: "강조 표현",
+    severity: "minor",
     defaultRecommendation:
       "<strong>, <em>, <mark> 등으로 핵심 키워드를 강조해 가독성을 높이세요.",
     run: (ctx): CheckOutput => {
@@ -73,6 +76,7 @@ export const contentExtraRules: CheckDefinition[] = [
     id: "content-bullet-count",
     category: "content",
     label: "목록 항목 수",
+    severity: "normal",
     defaultRecommendation:
       "주요 정보는 목록(<li>)으로 정리해 스캐닝 가능성을 높이세요.",
     run: (ctx): CheckOutput => {
@@ -93,6 +97,7 @@ export const contentExtraRules: CheckDefinition[] = [
     id: "content-toc-headings",
     category: "content",
     label: "목차 구성",
+    severity: "normal",
     defaultRecommendation:
       "h2 3개 이상 + h3 1개 이상으로 구조화하면 목차/스캐닝에 유리합니다.",
     run: (ctx): CheckOutput => {
@@ -118,6 +123,7 @@ export const contentExtraRules: CheckDefinition[] = [
     id: "content-anchor-text-quality",
     category: "content",
     label: "앵커 텍스트 품질",
+    severity: "normal",
     defaultRecommendation:
       "'여기', 'click here' 같은 일반 표현 대신 링크 대상이 드러나는 구체적인 앵커 텍스트를 사용하세요.",
     run: (ctx): CheckOutput => {
@@ -151,6 +157,7 @@ export const contentExtraRules: CheckDefinition[] = [
     id: "content-image-text-balance",
     category: "content",
     label: "이미지/단락 균형",
+    severity: "minor",
     defaultRecommendation:
       "단락 대비 이미지 비율을 0.05~0.5 범위로 유지해 텍스트와 시각 자료의 균형을 맞추세요.",
     run: (ctx): CheckOutput => {
@@ -181,6 +188,7 @@ export const contentExtraRules: CheckDefinition[] = [
     id: "content-content-id",
     category: "content",
     label: "본문 영역 식별",
+    severity: "normal",
     defaultRecommendation:
       "<main>, <article>, 또는 id=\"content\"/id=\"main\" 으로 본문 영역을 명확히 식별 가능하게 하세요.",
     run: (ctx): CheckOutput => {

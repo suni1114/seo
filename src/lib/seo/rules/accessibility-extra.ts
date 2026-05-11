@@ -5,6 +5,7 @@ export const a11yExtraRules: CheckDefinition[] = [
     id: "a11y-doctype",
     category: "accessibility",
     label: "HTML5 DOCTYPE (a11y)",
+    severity: "normal",
     defaultRecommendation:
       "<!DOCTYPE html> 선언을 추가해 보조 기술이 표준 모드로 페이지를 해석하도록 하세요.",
     run: (ctx): CheckOutput => {
@@ -19,6 +20,7 @@ export const a11yExtraRules: CheckDefinition[] = [
     id: "a11y-iframe-title",
     category: "accessibility",
     label: "iframe title 속성",
+    severity: "normal",
     defaultRecommendation:
       "모든 <iframe>에 의미를 설명하는 title 속성을 추가하세요.",
     run: (ctx): CheckOutput => {
@@ -48,6 +50,7 @@ export const a11yExtraRules: CheckDefinition[] = [
     id: "a11y-img-empty-alt",
     category: "accessibility",
     label: "장식 이미지 빈 alt",
+    severity: "minor",
     defaultRecommendation:
       "장식용 이미지는 alt=\"\"로 명시하고, 의미 있는 이미지는 의미를 담은 alt를 작성하세요.",
     run: (ctx): CheckOutput => {
@@ -68,6 +71,7 @@ export const a11yExtraRules: CheckDefinition[] = [
     id: "a11y-target-blank-rel",
     category: "accessibility",
     label: "target=_blank rel 보안",
+    severity: "normal",
     defaultRecommendation:
       "target=\"_blank\" 링크에는 rel=\"noopener\" 또는 rel=\"noreferrer\"를 함께 지정하세요.",
     run: (ctx): CheckOutput => {
@@ -102,6 +106,7 @@ export const a11yExtraRules: CheckDefinition[] = [
     id: "a11y-button-text",
     category: "accessibility",
     label: "버튼 접근 가능한 이름",
+    severity: "normal",
     defaultRecommendation:
       "<button>에 텍스트 또는 aria-label로 명확한 이름을 부여하세요.",
     run: (ctx): CheckOutput => {
@@ -144,6 +149,7 @@ export const a11yExtraRules: CheckDefinition[] = [
     id: "a11y-table-caption",
     category: "accessibility",
     label: "표 caption",
+    severity: "normal",
     defaultRecommendation:
       "데이터 표에는 <caption>으로 표의 목적을 명확히 설명하세요.",
     run: (ctx): CheckOutput => {
@@ -173,6 +179,7 @@ export const a11yExtraRules: CheckDefinition[] = [
     id: "a11y-heading-empty",
     category: "accessibility",
     label: "빈 헤딩",
+    severity: "normal",
     defaultRecommendation:
       "텍스트가 없는 헤딩은 제거하거나 적절한 텍스트를 채우세요.",
     run: (ctx): CheckOutput => {
@@ -190,6 +197,7 @@ export const a11yExtraRules: CheckDefinition[] = [
     id: "a11y-meta-refresh",
     category: "accessibility",
     label: "meta refresh 사용",
+    severity: "minor",
     defaultRecommendation:
       "사용자의 통제권을 빼앗는 meta refresh 대신 클라이언트/서버 측 리다이렉트를 사용하세요.",
     run: (ctx): CheckOutput => {

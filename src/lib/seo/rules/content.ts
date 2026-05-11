@@ -102,6 +102,7 @@ export const contentRules: CheckDefinition[] = [
     id: "content-depth",
     category: "content",
     label: "본문 깊이",
+    severity: "critical",
     defaultRecommendation:
       "검색의도에 맞춰 800~1500자 이상으로 정보를 보강하세요.",
     run: (ctx): CheckOutput => {
@@ -125,6 +126,7 @@ export const contentRules: CheckDefinition[] = [
     id: "content-freshness",
     category: "content",
     label: "신선도",
+    severity: "normal",
     defaultRecommendation:
       "주기적으로 통계·예시·링크를 검토하고 dateModified를 갱신하세요.",
     run: (ctx): CheckOutput => {
@@ -166,6 +168,7 @@ export const contentRules: CheckDefinition[] = [
     id: "content-eeat",
     category: "content",
     label: "E-E-A-T 신호",
+    severity: "normal",
     defaultRecommendation:
       "저자 페이지·자격·1차 출처를 추가하고 외부 신뢰 사이트와 연결하세요.",
     run: (ctx): CheckOutput => {
@@ -206,6 +209,7 @@ export const contentRules: CheckDefinition[] = [
     id: "content-readability",
     category: "content",
     label: "가독성",
+    severity: "normal",
     defaultRecommendation:
       "문장을 50자 이내로 끊고 핵심은 굵게/리스트로 강조하세요.",
     run: (ctx): CheckOutput => {
@@ -238,6 +242,7 @@ export const contentRules: CheckDefinition[] = [
     id: "content-uniqueness",
     category: "content",
     label: "고유성",
+    severity: "normal",
     defaultRecommendation:
       "고유 인사이트·예시·이미지를 추가해 차별화하세요.",
     run: (ctx): CheckOutput => {
@@ -280,6 +285,7 @@ export const contentRules: CheckDefinition[] = [
     id: "content-multimedia",
     category: "content",
     label: "멀티미디어",
+    severity: "normal",
     defaultRecommendation:
       "핵심 단락마다 한 개의 시각 자료(차트·다이어그램·스크린샷)를 추가하세요.",
     run: (ctx): CheckOutput => {
@@ -307,6 +313,7 @@ export const contentRules: CheckDefinition[] = [
     id: "content-cta",
     category: "content",
     label: "다음 행동 제시",
+    severity: "normal",
     defaultRecommendation:
       "독자가 다음에 할 행동을 한 문장으로 명확히 제시하세요.",
     run: (ctx): CheckOutput => {
@@ -342,6 +349,7 @@ export const contentRules: CheckDefinition[] = [
     id: "content-related",
     category: "content",
     label: "관련 글 연결",
+    severity: "normal",
     defaultRecommendation:
       "주제별로 관련 글 3~5개를 본문 하단에 추천하세요.",
     run: (ctx): CheckOutput => {

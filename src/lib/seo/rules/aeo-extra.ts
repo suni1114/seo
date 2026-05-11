@@ -6,6 +6,7 @@ export const aeoExtraRules: CheckDefinition[] = [
     id: "aeo-key-takeaways",
     category: "aeo",
     label: "핵심 요점 섹션",
+    severity: "normal",
     defaultRecommendation:
       "본문 상단에 '핵심 요약' 또는 'Key takeaways' 섹션을 추가하면 AI 검색에 인용되기 좋습니다.",
     run: (ctx): CheckOutput => {
@@ -27,6 +28,7 @@ export const aeoExtraRules: CheckDefinition[] = [
     id: "aeo-definition-pattern",
     category: "aeo",
     label: "정의 패턴",
+    severity: "normal",
     defaultRecommendation:
       "주요 용어를 'X는 ~이다.' 또는 'X is ~.' 형태로 명확히 정의하면 답변형 검색에 유리합니다.",
     run: (ctx): CheckOutput => {
@@ -47,6 +49,7 @@ export const aeoExtraRules: CheckDefinition[] = [
     id: "aeo-numbered-list",
     category: "aeo",
     label: "순서형 리스트 사용",
+    severity: "normal",
     defaultRecommendation:
       "단계별 절차나 순위 정보는 <ol>로 표현하면 답변형 검색에 인용되기 좋습니다.",
     run: (ctx): CheckOutput => {
@@ -71,6 +74,7 @@ export const aeoExtraRules: CheckDefinition[] = [
     id: "aeo-comparison-pattern",
     category: "aeo",
     label: "비교 콘텐츠 표현",
+    severity: "normal",
     defaultRecommendation:
       "비교/차이 설명에는 표 또는 'A vs B' 패턴을 사용하면 AI 답변에 활용되기 쉽습니다.",
     run: (ctx): CheckOutput => {
@@ -93,6 +97,7 @@ export const aeoExtraRules: CheckDefinition[] = [
     id: "aeo-statistics",
     category: "aeo",
     label: "통계/수치 인용",
+    severity: "normal",
     defaultRecommendation:
       "본문에 구체적인 수치/통계를 포함하면 AI 답변의 인용 후보로 적합해집니다.",
     run: (ctx): CheckOutput => {
@@ -116,6 +121,7 @@ export const aeoExtraRules: CheckDefinition[] = [
     id: "aeo-quotation",
     category: "aeo",
     label: "인용 사용",
+    severity: "minor",
     defaultRecommendation:
       "전문가 발언이나 출처 인용은 <blockquote>로 표시하면 신뢰도가 높아집니다.",
     run: (ctx): CheckOutput => {
@@ -138,6 +144,7 @@ export const aeoExtraRules: CheckDefinition[] = [
     id: "aeo-glossary",
     category: "aeo",
     label: "용어 사전",
+    severity: "minor",
     defaultRecommendation:
       "<dl>/<dt>/<dd> 또는 '용어 정리' 섹션을 추가하면 답변형 검색에 도움이 됩니다.",
     run: (ctx): CheckOutput => {
@@ -158,6 +165,7 @@ export const aeoExtraRules: CheckDefinition[] = [
     id: "aeo-summary-headings",
     category: "aeo",
     label: "요약/결론 헤딩",
+    severity: "normal",
     defaultRecommendation:
       "본문 끝에 '요약', '결론' 같은 헤딩을 두면 AI가 핵심을 추출하기 쉽습니다.",
     run: (ctx): CheckOutput => {

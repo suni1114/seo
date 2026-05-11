@@ -5,6 +5,7 @@ export const performanceExtraRules: CheckDefinition[] = [
     id: "perf-preconnect",
     category: "performance",
     label: "preconnect 힌트",
+    severity: "normal",
     defaultRecommendation:
       "타사 출처에 대해 <link rel=\"preconnect\">로 연결을 미리 수립하세요.",
     run: (ctx): CheckOutput => {
@@ -19,6 +20,7 @@ export const performanceExtraRules: CheckDefinition[] = [
     id: "perf-dns-prefetch",
     category: "performance",
     label: "dns-prefetch 힌트",
+    severity: "normal",
     defaultRecommendation:
       "외부 도메인에 대해 <link rel=\"dns-prefetch\">로 DNS 조회 시간을 단축하세요.",
     run: (ctx): CheckOutput => {
@@ -33,6 +35,7 @@ export const performanceExtraRules: CheckDefinition[] = [
     id: "perf-preload-critical",
     category: "performance",
     label: "preload 힌트",
+    severity: "normal",
     defaultRecommendation:
       "LCP 이미지나 핵심 CSS는 <link rel=\"preload\"> 로 미리 로드하세요.",
     run: (ctx): CheckOutput => {
@@ -51,6 +54,7 @@ export const performanceExtraRules: CheckDefinition[] = [
     id: "perf-script-defer",
     category: "performance",
     label: "스크립트 defer/async",
+    severity: "normal",
     defaultRecommendation:
       "head 안 외부 스크립트는 async 또는 defer를 적용해 렌더 차단을 피하세요.",
     run: (ctx): CheckOutput => {
@@ -85,6 +89,7 @@ export const performanceExtraRules: CheckDefinition[] = [
     id: "perf-inline-css-size",
     category: "performance",
     label: "head 인라인 CSS 크기",
+    severity: "minor",
     defaultRecommendation:
       "head의 인라인 <style> 누적 크기를 50KB 이내로 유지하세요.",
     run: (ctx): CheckOutput => {
@@ -106,6 +111,7 @@ export const performanceExtraRules: CheckDefinition[] = [
     id: "perf-image-count",
     category: "performance",
     label: "이미지 개수",
+    severity: "normal",
     defaultRecommendation:
       "한 페이지의 이미지 수를 40개 이하로 유지하고 lazy-load와 적절한 포맷을 적용하세요.",
     run: (ctx): CheckOutput => {
@@ -123,6 +129,7 @@ export const performanceExtraRules: CheckDefinition[] = [
     id: "perf-script-count",
     category: "performance",
     label: "스크립트 개수",
+    severity: "normal",
     defaultRecommendation:
       "외부 스크립트 수를 25개 이하로 유지하고 번들/지연 로드를 활용하세요.",
     run: (ctx): CheckOutput => {
@@ -140,6 +147,7 @@ export const performanceExtraRules: CheckDefinition[] = [
     id: "perf-tracking-pixels",
     category: "performance",
     label: "트래킹 픽셀",
+    severity: "minor",
     defaultRecommendation:
       "트래킹 픽셀은 GTM 등 통합 태그 매니저로 묶어 개수를 줄이세요.",
     run: (ctx): CheckOutput => {
@@ -160,6 +168,7 @@ export const performanceExtraRules: CheckDefinition[] = [
     id: "perf-redirect-chain",
     category: "performance",
     label: "최종 URL 일치",
+    severity: "normal",
     defaultRecommendation:
       "입력 URL이 곧바로 최종 URL이 되도록 정규화 리다이렉트를 줄이세요.",
     run: (ctx): CheckOutput => {
@@ -182,6 +191,7 @@ export const performanceExtraRules: CheckDefinition[] = [
     id: "perf-html-size",
     category: "performance",
     label: "HTML 응답 크기",
+    severity: "normal",
     defaultRecommendation:
       "HTML 응답을 200KB 이하로 유지하고 코드 분할/지연 로드를 적용하세요.",
     run: (ctx): CheckOutput => {

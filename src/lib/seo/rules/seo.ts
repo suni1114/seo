@@ -16,6 +16,7 @@ export const seoRules: CheckDefinition[] = [
     id: "seo-title",
     category: "seo",
     label: "타이틀 태그",
+    severity: "critical",
     defaultRecommendation:
       "30~60자 사이로 핵심 키워드를 앞쪽에 배치하고 페이지마다 고유하게 작성하세요.",
     run: (ctx): CheckOutput => {
@@ -52,6 +53,7 @@ export const seoRules: CheckDefinition[] = [
     id: "seo-description",
     category: "seo",
     label: "메타 설명",
+    severity: "critical",
     defaultRecommendation:
       "120~160자 사이로 행동을 유도하는 한 줄 요약을 추가하세요.",
     run: (ctx): CheckOutput => {
@@ -82,6 +84,7 @@ export const seoRules: CheckDefinition[] = [
     id: "seo-h1",
     category: "seo",
     label: "H1 단일 사용",
+    severity: "critical",
     defaultRecommendation:
       "페이지 주제를 대표하는 H1을 단 하나만 두고, 나머지는 H2~H4로 계층화하세요.",
     run: (ctx): CheckOutput => {
@@ -111,6 +114,7 @@ export const seoRules: CheckDefinition[] = [
     id: "seo-headings",
     category: "seo",
     label: "헤딩 계층 구조",
+    severity: "normal",
     defaultRecommendation:
       "H1 → H2 → H3 순서로 계층을 유지하고, 단계를 건너뛰지 마세요.",
     run: (ctx): CheckOutput => {
@@ -144,6 +148,7 @@ export const seoRules: CheckDefinition[] = [
     id: "seo-canonical",
     category: "seo",
     label: "Canonical URL",
+    severity: "critical",
     defaultRecommendation:
       "중복 URL이 있을 때 표준 URL을 명시해 색인 분산을 방지하세요.",
     run: (ctx): CheckOutput => {
@@ -175,6 +180,7 @@ export const seoRules: CheckDefinition[] = [
     id: "seo-robots",
     category: "seo",
     label: "robots 메타",
+    severity: "critical",
     defaultRecommendation:
       "공개 페이지에는 noindex를 제거하고 robots.txt 정책을 점검하세요.",
     run: (ctx): CheckOutput => {
@@ -201,6 +207,7 @@ export const seoRules: CheckDefinition[] = [
     id: "seo-sitemap",
     category: "seo",
     label: "XML 사이트맵",
+    severity: "normal",
     defaultRecommendation:
       "/sitemap.xml 또는 sitemap_index.xml을 생성하고 robots.txt에 등록하세요.",
     run: (ctx): CheckOutput => {
@@ -224,6 +231,7 @@ export const seoRules: CheckDefinition[] = [
     id: "seo-internal-links",
     category: "seo",
     label: "내부 링크",
+    severity: "normal",
     defaultRecommendation:
       "관련 콘텐츠로 향하는 본문 링크 3~10개를 자연스럽게 배치하세요.",
     run: (ctx): CheckOutput => {
@@ -250,6 +258,7 @@ export const seoRules: CheckDefinition[] = [
     id: "seo-url",
     category: "seo",
     label: "URL 가독성",
+    severity: "normal",
     defaultRecommendation:
       "kebab-case로 의미 있는 키워드를 포함시키고 추적 파라미터는 제거하세요.",
     run: (ctx): CheckOutput => {
@@ -284,6 +293,7 @@ export const seoRules: CheckDefinition[] = [
     id: "seo-og",
     category: "seo",
     label: "Open Graph",
+    severity: "normal",
     defaultRecommendation:
       "og:title, og:description, og:image, og:url을 페이지마다 설정하세요.",
     run: (ctx): CheckOutput => {
