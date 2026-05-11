@@ -50,6 +50,7 @@ export const geoRules: CheckDefinition[] = [
     id: "geo-llms-txt",
     category: "geo",
     label: "llms.txt",
+    severity: "normal",
     defaultRecommendation:
       "/llms.txt에 사이트 개요와 가장 인용시킬 페이지 5~20개를 정리하세요.",
     run: (ctx): CheckOutput => {
@@ -73,6 +74,7 @@ export const geoRules: CheckDefinition[] = [
     id: "geo-citability",
     category: "geo",
     label: "인용 가능 단락",
+    severity: "critical",
     defaultRecommendation:
       "각 섹션 첫 문단을 1~2문장의 자급자족(self-contained) 답변으로 다듬으세요.",
     run: (ctx): CheckOutput => {
@@ -104,6 +106,7 @@ export const geoRules: CheckDefinition[] = [
     id: "geo-brand-mention",
     category: "geo",
     label: "브랜드 명시 횟수",
+    severity: "critical",
     defaultRecommendation:
       "본문·캡션·CTA에 브랜드명을 자연스럽게 5회 이상 노출하세요.",
     run: (ctx): CheckOutput => {
@@ -127,6 +130,7 @@ export const geoRules: CheckDefinition[] = [
     id: "geo-passage-clarity",
     category: "geo",
     label: "패시지 명확성",
+    severity: "normal",
     defaultRecommendation: "한 단락당 한 가지 주제, 3~5문장을 유지하세요.",
     run: (ctx): CheckOutput => {
       const lengths = ctx.doc.paragraphLengths;
@@ -162,6 +166,7 @@ export const geoRules: CheckDefinition[] = [
     id: "geo-jsonld",
     category: "geo",
     label: "JSON-LD 스키마",
+    severity: "normal",
     defaultRecommendation:
       "Article·Product·Organization 등 페이지 유형 스키마를 JSON-LD로 추가하세요.",
     run: (ctx): CheckOutput => {
@@ -186,6 +191,7 @@ export const geoRules: CheckDefinition[] = [
     id: "geo-bot-access",
     category: "geo",
     label: "AI 크롤러 접근",
+    severity: "critical",
     defaultRecommendation:
       "공개 콘텐츠라면 GPTBot·CCBot·PerplexityBot을 허용해 인용 가능성을 높이세요.",
     run: (ctx): CheckOutput => {
@@ -218,6 +224,7 @@ export const geoRules: CheckDefinition[] = [
     id: "geo-freshness-signal",
     category: "geo",
     label: "최신성 신호",
+    severity: "normal",
     defaultRecommendation:
       "정기적으로 dateModified를 갱신하고 본문 상단에도 표시하세요.",
     run: (ctx): CheckOutput => {
@@ -249,6 +256,7 @@ export const geoRules: CheckDefinition[] = [
     id: "geo-external-mentions",
     category: "geo",
     label: "외부 언급",
+    severity: "normal",
     defaultRecommendation:
       "보도자료·인터뷰·기고를 통해 신뢰도 높은 외부 인용을 확보하세요.",
     run: (ctx): CheckOutput => {
