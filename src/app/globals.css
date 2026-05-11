@@ -129,6 +129,19 @@
     -webkit-user-drag: none;
     user-select: none;
   }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [role="button"][aria-disabled="true"],
+  [role="tab"][aria-disabled="true"] {
+    cursor: not-allowed;
+  }
 }
 
 /* Mobile tab bar: scroll-snap + edge fade */
