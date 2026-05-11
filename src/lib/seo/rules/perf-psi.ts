@@ -115,8 +115,8 @@ function severityVerdict(status: "pass" | "warn" | "fail"): string {
 function handleError(strategy: PSIStrategy, error: PSIError): CheckOutput {
   if (error.code === "NO_KEY") {
     return {
-      status: "pass",
-      message: "실측 데이터 미사용. 정적 분석만 사용합니다.",
+      status: "na",
+      message: "실측 데이터 미사용. PSI API 키 미설정.",
     };
   }
   return {
@@ -140,6 +140,7 @@ function makeMetricRule(
     id,
     category: "performance",
     label,
+    severity: "normal",
     defaultRecommendation: spec.recommendation,
     run: (ctx): CheckOutput => {
       const outcome = getOutcome(ctx, strategy);
@@ -147,8 +148,8 @@ function makeMetricRule(
       const resolved = resolveMetric(outcome.result, spec.key);
       if (!resolved) {
         return {
-          status: "warn",
-          message: `${strategyLabel(strategy)} ${spec.shortLabel} 실측 데이터 부족 (CrUX 트래픽 부족 또는 메트릭 누락).`,
+          status: "na",
+          message: `${strategyLabel(strategy)} ${spec.shortLabel} 실측 데이터 없음 (트래픽 부족).`,
         };
       }
       const status = classifyMetric(spec, resolved.value);
@@ -174,6 +175,7 @@ function makeScoreRule(strategy: PSIStrategy): CheckDefinition {
     id,
     category: "performance",
     label,
+    severity: "critical",
     defaultRecommendation: SCORE_RECOMMENDATION,
     run: (ctx): CheckOutput => {
       const outcome = getOutcome(ctx, strategy);
@@ -181,8 +183,8 @@ function makeScoreRule(strategy: PSIStrategy): CheckDefinition {
       const raw = outcome.result.lab.performanceScore;
       if (raw === null || raw === undefined) {
         return {
-          status: "warn",
-          message: `${strategyLabel(strategy)} 성능 점수 데이터가 응답에 포함되지 않았습니다.`,
+          status: "na",
+          message: "성능 점수 데이터 응답 없음.",
         };
       }
       const score = raw <= 1 ? raw * 100 : raw;
