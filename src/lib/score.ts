@@ -16,6 +16,8 @@ export function statusLabel(status: DiagnosticStatus): string {
       return "주의";
     case "fail":
       return "개선 필요";
+    case "na":
+      return "측정 불가";
   }
 }
 
@@ -48,6 +50,13 @@ export function statusTone(status: DiagnosticStatus): StatusTone {
         text: "text-danger",
         dot: "bg-danger",
         border: "border-danger/30",
+      };
+    case "na":
+      return {
+        badge: "bg-bg-soft text-fg-subtle",
+        text: "text-fg-subtle",
+        dot: "bg-fg-faint",
+        border: "border-fg-faint/30",
       };
   }
 }

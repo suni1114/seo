@@ -1,4 +1,6 @@
-export type DiagnosticStatus = "pass" | "warn" | "fail";
+export type DiagnosticStatus = "pass" | "warn" | "fail" | "na";
+
+export type CheckSeverity = "critical" | "normal" | "minor";
 
 export type CategoryKey =
   | "seo"
@@ -12,6 +14,7 @@ export interface DiagnosticItem {
   id: string;
   label: string;
   status: DiagnosticStatus;
+  severity: CheckSeverity;
   message: string;
   recommendation?: string;
 }

@@ -99,6 +99,7 @@ function buildFailureResult(url: string, err: unknown): DiagnosticResult {
       id: `${cat.key}-fetch-failed`,
       label: "페이지 페치",
       status: "fail",
+      severity: "critical",
       message: `페이지를 가져올 수 없습니다: ${reason}`,
       recommendation:
         "URL이 올바른지, 외부에서 접근 가능한지(인증/방화벽/리다이렉트) 확인 후 다시 시도하세요.",
@@ -178,6 +179,7 @@ export async function runDiagnose(rawUrl: string): Promise<DiagnosticResult> {
             id: check.id,
             label: check.label,
             status: out.status,
+            severity: check.severity ?? "normal",
             message: out.message,
           };
           if (out.status !== "pass") {
@@ -190,6 +192,7 @@ export async function runDiagnose(rawUrl: string): Promise<DiagnosticResult> {
             id: check.id,
             label: check.label,
             status: "warn" as const,
+            severity: check.severity ?? "normal",
             message: "검사 중 일시적 오류가 발생했습니다.",
             recommendation: check.defaultRecommendation,
           };

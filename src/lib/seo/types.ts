@@ -1,6 +1,6 @@
-import type { CategoryKey } from "@/lib/types";
+import type { CategoryKey, CheckSeverity } from "@/lib/types";
 
-export type CheckStatus = "pass" | "warn" | "fail";
+export type CheckStatus = "pass" | "warn" | "fail" | "na";
 
 export interface CheckOutput {
   status: CheckStatus;
@@ -226,6 +226,7 @@ export interface CheckDefinition {
   id: string;
   category: CategoryKey;
   label: string;
+  severity?: CheckSeverity;
   defaultRecommendation: string;
   run: (ctx: CheckContext) => CheckOutput;
 }
