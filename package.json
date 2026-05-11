@@ -15,7 +15,8 @@
     "node-html-parser": "^7.1.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
-    "undici": "^8.2.0"
+    "undici": "^8.2.0",
+    "wanted-sans": "^1.0.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

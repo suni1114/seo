@@ -1,4 +1,3 @@
-@import url("https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.1/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css");
 @import "tailwindcss";
 
 @theme {
@@ -34,8 +33,8 @@
   --color-accent-blue: #1b42de;
 
   /* === Typography === */
-  --font-sans: "Wanted Sans Variable", "Wanted Sans", sans-serif;
-  --font-display: "Wanted Sans Variable", "Wanted Sans", sans-serif;
+  --font-sans: var(--font-wanted-sans), "Wanted Sans Variable", "Wanted Sans", sans-serif;
+  --font-display: var(--font-wanted-sans), "Wanted Sans Variable", "Wanted Sans", sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
   /* === Type scale === */
