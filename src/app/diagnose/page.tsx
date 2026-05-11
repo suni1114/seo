@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import { DiagnoseClient } from "@/components/diagnose/DiagnoseClient";
 import { Loader } from "@/components/diagnose/Loader";
 
+export const maxDuration = 300;
+
 export const metadata = {
   title: "URL SEO 자동 진단 진행 중 — SEO·AEO·GEO 100+ 항목 점검 | 디애드",
   description:

@@ -1,6 +1,8 @@
 import { redirect } from "next/navigation";
 import { ResultClient } from "@/components/result/ResultClient";
-import { runDiagnose, getCached, hashUrl } from "@/lib/seo/runner";
+import { getCached, hashUrl } from "@/lib/seo/runner";
+
+export const maxDuration = 300;
 
 export const metadata = {
   title: "SEO·AEO·GEO 진단 결과 리포트 — 막힌 부분과 개선안 한눈에 | 디애드",
@@ -26,7 +28,10 @@ export default async function ResultPage({ searchParams }: PageProps) {
   }
 
   const key = hashUrl(normalized);
-  const result = getCached(key) ?? (await runDiagnose(normalized));
+  const result = getCached(key);
+  if (!result) {
+    redirect(`/diagnose?url=${encodeURIComponent(normalized)}`);
+  }
 
   return <ResultClient result={result} />;
 }
