@@ -1,0 +1,41 @@
+# 디애드 SEO 진단 (DAD SEO Diagnosis)
+
+> URL 한 줄로 SEO·AEO·GEO·성능·접근성·콘텐츠 6개 영역을 100개 이상의 항목으로 자동 진단하는 무료 웹 도구. 진단 결과를 바탕으로 검색·답변엔진·AI 검색 노출을 개선하는 다음 단계 전략을 함께 설계한다.
+
+운영: 주식회사 디애드(D-AD) — 부산광역시 해운대구 APEC로 17 2504호. 마케팅·브랜드 컨설팅 전문 에이전시. 문의 dad@d-ad.co.kr / 1644-5179. 공식 사이트 https://d-ad.co.kr
+
+## 서비스 핵심
+
+- 한 줄의 URL 입력만으로 6개 영역(SEO, AEO, GEO, 성능, 접근성, 콘텐츠 품질)을 100개 이상의 항목으로 자동 점검한다.
+- 검색엔진(Google·Naver·Bing) 인덱싱과 노출, 답변엔진(피처드 스니펫·FAQ) 채택, AI 검색(ChatGPT·Perplexity·Google AI Overviews)의 인용 가능성, Core Web Vitals 실측(PSI/CrUX), 스크린리더·키보드 접근성, 본문 깊이와 E-E-A-T 신호를 한 화면에서 확인한다.
+- 결과는 점수와 우선순위 권장사항으로 정리되어 즉시 다음 액션으로 이어진다.
+
+## 진단 영역 (6 categories)
+
+- **SEO (검색엔진 최적화)**: 메타 태그, 캐노니컬, 사이트맵·robots, hreflang, 구조화 데이터, 내부 링크, 이미지 alt 등 색인·노출의 기본 신호.
+- **AEO (답변엔진 최적화)**: 피처드 스니펫 채택을 위한 질문형 헤딩, 정의·리스트 패턴, FAQ 스키마, 짧고 인용 가능한 단락 구성.
+- **GEO (AI 검색 최적화)**: ChatGPT·Perplexity·Google AI Overviews 같은 생성형 검색이 인용할 수 있도록 llms.txt, 명확한 출처 표기, 패시지 단위 인용 가능성을 점검.
+- **성능 (Performance)**: Core Web Vitals(LCP·INP·CLS·TTFB)를 모바일/데스크탑 양쪽에서 PSI 실측으로 측정.
+- **접근성 (Accessibility)**: 시맨틱 마크업, 키보드 접근 경로, 명도 대비, ARIA 레이블, 폼 라벨링.
+- **콘텐츠 품질 (Content)**: 본문 깊이, 신선도, 저자·기관 신뢰 신호(E-E-A-T), 가독성, 중복·얇은 콘텐츠 여부.
+
+## 페이지
+
+- [홈](https://seo-diagnosis.vercel.app/): 서비스 소개, 진단 시작 URL 입력, 자주 묻는 고민 6가지, 후속 컨설팅 라인업
+- [진단 진행](https://seo-diagnosis.vercel.app/diagnose): 입력한 URL을 자동 점검하는 로딩 페이지(noindex)
+- [진단 결과](https://seo-diagnosis.vercel.app/result): 영역별 점수·항목별 판정·개선 권장사항 리포트(noindex)
+
+## 후속 서비스 (디애드 컨설팅)
+
+- 기술 SEO 개선: 인덱싱·렌더링·구조화 데이터·국제화(hreflang) 등 기반 정비
+- AEO·GEO 최적화: 답변엔진/AI 검색에서 인용·노출되는 콘텐츠 구조 설계
+- 콘텐츠 전략: E-E-A-T 강화, 토픽 클러스터, 발행 캘린더, 저자 신뢰 신호
+- 성능 개선: Core Web Vitals 기반의 LCP·INP·CLS 튜닝, 이미지/폰트 최적화
+
+## 연락처
+
+- 이메일: dad@d-ad.co.kr
+- 전화: 1644-5179
+- 인스타그램: https://www.instagram.com/dadmkt/
+- 블로그: https://blog.naver.com/d-admkt
+- 본사: 부산광역시 해운대구 APEC로 17 2504호 디애드
