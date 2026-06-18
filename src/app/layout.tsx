@@ -3,6 +3,9 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { QuickLinks } from "@/components/layout/QuickLinks";
+import { CursorEye } from "@/components/layout/CursorEye";
+import { ContactModalProvider } from "@/contexts/ContactModalContext";
 import { SITE_URL, SITE_NAME, SITE_LEGAL_NAME } from "@/lib/seo/site";
 
 const wantedSans = localFont({
@@ -121,6 +124,12 @@ export default function RootLayout({
         className="min-h-full flex flex-col antialiased font-sans"
         suppressHydrationWarning
       >
+        {/* 새로고침 시 이전 스크롤 위치 복원 방지 → 최상단에서 시작 (해시 앵커는 유지) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if(history.scrollRestoration){history.scrollRestoration="manual";}if(!location.hash){window.scrollTo(0,0);}`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }}
@@ -133,9 +142,13 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareApplicationLd) }}
         />
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <ContactModalProvider>
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <QuickLinks />
+          <CursorEye />
+        </ContactModalProvider>
       </body>
     </html>
   );
