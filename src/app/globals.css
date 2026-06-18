@@ -2,9 +2,9 @@
 
 @theme {
   /* === Color: brand === */
-  --color-brand: #1b42de;
-  --color-brand-deep: #1f3dda;
-  --color-brand-soft: #e8edff;
+  --color-brand: #0145b3;
+  --color-brand-deep: #013a96;
+  --color-brand-soft: #e6ecf7;
 
   /* === Color: text === */
   --color-fg: #222222;
@@ -30,7 +30,7 @@
   --color-accent-red: #e0162b;
   --color-accent-purple: #4b1e8a;
   --color-accent-yellow: #f2c200;
-  --color-accent-blue: #1b42de;
+  --color-accent-blue: #0145b3;
 
   /* === Typography === */
   --font-sans: var(--font-wanted-sans), "Wanted Sans Variable", "Wanted Sans", sans-serif;
@@ -95,6 +95,14 @@
     line-break: strict;
     scroll-behavior: smooth;
     scroll-padding-top: 80px;
+    /* 스크롤바 숨김(스크롤 기능은 유지) — Firefox */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  /* 스크롤바 숨김 — Chrome, Safari, Edge */
+  html::-webkit-scrollbar {
+    display: none;
   }
 
   body {
@@ -193,6 +201,36 @@
   }
 }
 
+@keyframes cursor-eye-blink {
+  0%,
+  90%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.12);
+  }
+}
+
+.cursor-eye {
+  transform-origin: center;
+  animation: cursor-eye-blink 4.5s ease-in-out infinite;
+}
+
+@keyframes quick-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.quick-float {
+  animation: quick-float 2.6s ease-in-out infinite;
+}
+
 @keyframes btn-shimmer {
   0% {
     background-position: -180% 0;
@@ -206,22 +244,22 @@
   0%,
   100% {
     box-shadow:
-      0 8px 22px -10px rgba(27, 66, 222, 0.32),
-      0 3px 10px -4px rgba(27, 66, 222, 0.22),
+      0 8px 22px -10px rgba(1, 69, 179, 0.32),
+      0 3px 10px -4px rgba(1, 69, 179, 0.22),
       inset 0 2px 0 rgba(255, 255, 255, 0.35),
       inset 0 -2px 0 rgba(0, 0, 0, 0.12);
   }
   50% {
     box-shadow:
-      0 12px 30px -8px rgba(27, 66, 222, 0.42),
-      0 5px 14px -4px rgba(27, 66, 222, 0.3),
+      0 12px 30px -8px rgba(1, 69, 179, 0.42),
+      0 5px 14px -4px rgba(1, 69, 179, 0.3),
       inset 0 2px 0 rgba(255, 255, 255, 0.45),
       inset 0 -2px 0 rgba(0, 0, 0, 0.12);
   }
 }
 
 .btn-3d {
-  background: linear-gradient(135deg, #8ba0ff 0%, #4e6cf5 50%, #1f3dda 100%);
+  background: linear-gradient(135deg, #3f78d4 0%, #0145b3 55%, #013a96 100%);
   animation: btn-glow 6.5s ease-in-out infinite;
   transition: transform 0.3s ease-out;
 }

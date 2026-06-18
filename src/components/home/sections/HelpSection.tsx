@@ -84,8 +84,46 @@ function HeadlineReveal() {
 }
 
 export function HelpSection() {
+  const rootRef = useRef<HTMLElement | null>(null);
+
+  // 박스가 화면 중앙에 올 때 둥근 모서리 → 직각으로 펴짐 (중앙 지나면 다시 둥글어짐)
+  useGSAP(
+    () => {
+      const root = rootRef.current;
+      if (!root) return;
+      const boxes =
+        root.querySelectorAll<HTMLElement>("[data-radius-box]");
+      if (boxes.length === 0) return;
+
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        boxes.forEach((box) => {
+          // 중앙까지: 라운딩을 오래 유지(power4.in)하다 중앙 직전에 직각으로 펴짐.
+          // 중앙 통과 후엔 직각 유지(end=center). 스크롤을 내리면 위치 기반으로 다시 둥글어짐.
+          gsap.fromTo(
+            box,
+            { borderRadius: "80px" },
+            {
+              borderRadius: "0px",
+              ease: "power4.in",
+              scrollTrigger: {
+                trigger: box,
+                start: "top bottom",
+                end: "center center",
+                scrub: true,
+              },
+            },
+          );
+        });
+      });
+
+      return () => mm.revert();
+    },
+    { scope: rootRef },
+  );
+
   return (
-    <section className="bg-bg py-24 sm:py-32">
+    <section id="improve" ref={rootRef} className="scroll-mt-20 bg-bg py-24 sm:py-32">
       <Container>
         <div className="mx-auto max-w-5xl text-center">
           <RevealOnScroll>
@@ -107,7 +145,10 @@ export function HelpSection() {
         <StaggerChildren className="mt-16 grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-12 lg:gap-16">
           {SERVICES.map((service) => (
             <article key={service.title} className="group text-left">
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-bg-soft">
+              <div
+                data-radius-box
+                className="relative aspect-[40/21] w-full overflow-hidden rounded-[80px] bg-bg-soft"
+              >
                 <Image
                   src={service.image}
                   alt=""

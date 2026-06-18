@@ -8,15 +8,17 @@ import StaggerChildren from "@/components/animations/StaggerChildren";
 type Tone = {
   card: string;
   rotation: string;
+  tape: string;
 };
 
+// 포스트잇 색 + 카드 기울기(손으로 붙인 듯 불규칙) + 상단 테이프 기울기
 const TONES: Tone[] = [
-  { card: "bg-white", rotation: "md:-rotate-[1.6deg]" },
-  { card: "bg-[#FFF8E7]", rotation: "md:rotate-[1.4deg]" },
-  { card: "bg-[#F1ECFF]", rotation: "md:-rotate-[1deg]" },
-  { card: "bg-white", rotation: "md:rotate-[2deg]" },
-  { card: "bg-[#E8F1EE]", rotation: "md:-rotate-[2deg]" },
-  { card: "bg-[#FFE5DD]", rotation: "md:rotate-[1deg]" },
+  { card: "bg-[#FFF7D6]", rotation: "rotate-[-3deg]", tape: "rotate-[-5deg]" },
+  { card: "bg-white", rotation: "rotate-[2deg]", tape: "rotate-[3deg]" },
+  { card: "bg-[#F1ECFF]", rotation: "rotate-[-1.2deg]", tape: "rotate-[-2deg]" },
+  { card: "bg-[#E3F3FF]", rotation: "rotate-[3.5deg]", tape: "rotate-[6deg]" },
+  { card: "bg-[#E8F1EE]", rotation: "rotate-[-2.4deg]", tape: "rotate-[-4deg]" },
+  { card: "bg-[#FFE5DD]", rotation: "rotate-[1.3deg]", tape: "rotate-[2deg]" },
 ];
 
 const TESTIMONIALS = [
@@ -66,7 +68,7 @@ const TESTIMONIALS = [
 
 export function WhySection() {
   return (
-    <section className="bg-bg-soft py-24 sm:py-32">
+    <section className="bg-bg-soft pt-24 pb-36 sm:pt-32 sm:pb-48">
       <Container>
         <RevealOnScroll>
           <div className="mx-auto max-w-2xl text-center">
@@ -82,15 +84,24 @@ export function WhySection() {
           </div>
         </RevealOnScroll>
 
-        <StaggerChildren className="mt-16 columns-1 gap-5 sm:columns-2 sm:gap-6 lg:columns-3 lg:gap-7">
+        {/* 포스트잇을 붙여놓는 보드판 (깔끔한 검정) */}
+        <div
+          className="relative mt-16 rounded-[28px] bg-[#161616] p-8 shadow-[0_30px_70px_-30px_rgba(0,0,0,0.6)] ring-1 ring-white/10 sm:mt-20 sm:p-14 lg:p-20"
+        >
+          <StaggerChildren className="grid auto-rows-fr grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
           {TESTIMONIALS.map((t, i) => {
             const tone = TONES[i % TONES.length];
             return (
-              <article
-                key={t.surname + i}
-                className={`mb-5 flex break-inside-avoid flex-col rounded-3xl border border-fg-faint/30 p-6 min-h-[200px] sm:mb-6 sm:p-7 sm:min-h-[220px] transition-transform duration-500 ease-out hover:-translate-y-1 hover:rotate-0 ${tone.card} ${tone.rotation}`}
-              >
-                <p className="flex-1 break-keep text-base font-bold leading-relaxed text-fg sm:text-lg">
+              <div key={t.surname + i} className="h-full">
+                <article
+                  className={`relative flex h-full flex-col rounded-[3px] px-6 pb-9 pt-9 shadow-[0_2px_4px_rgba(0,0,0,0.08),0_14px_26px_-12px_rgba(0,0,0,0.28)] transition-[rotate,scale] duration-300 ease-out hover:rotate-[5deg] hover:scale-[1.05] sm:px-7 sm:pb-[42px] sm:pt-10 ${tone.card} ${tone.rotation}`}
+                >
+                {/* 상단 워시 테이프 (붙인 느낌) */}
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute left-1/2 top-0 h-6 w-24 -translate-x-1/2 -translate-y-1/2 rounded-[2px] bg-gradient-to-b from-white/55 to-white/20 shadow-[0_1px_3px_rgba(0,0,0,0.12)] ${tone.tape}`}
+                />
+                <p className="flex-1 break-keep text-base font-medium leading-relaxed text-fg sm:text-lg">
                   &ldquo;{t.quote}&rdquo;
                 </p>
                 <div className="mt-6 flex items-center gap-3">
@@ -110,10 +121,12 @@ export function WhySection() {
                     <p className="text-xs text-fg-subtle truncate">{t.role}</p>
                   </div>
                 </div>
-              </article>
+                </article>
+              </div>
             );
           })}
-        </StaggerChildren>
+          </StaggerChildren>
+        </div>
       </Container>
     </section>
   );

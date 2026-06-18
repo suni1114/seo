@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { Container } from "@/components/ui/Container";
+import { useContactModal } from "@/contexts/ContactModalContext";
 import { gsap, useGSAP } from "@/lib/gsap";
 import RevealOnScroll from "@/components/animations/RevealOnScroll";
 
@@ -64,6 +65,8 @@ function HeadlineReveal() {
 }
 
 export function CtaBanner() {
+  const { open: openContact } = useContactModal();
+
   return (
     <section id="contact" className="bg-brand py-24 text-white sm:py-32">
       <Container>
@@ -84,12 +87,13 @@ export function CtaBanner() {
               >
                 URL 진단하기 →
               </a>
-              <a
-                href="mailto:contact@d-ad.co.kr"
+              <button
+                type="button"
+                onClick={openContact}
                 className="inline-flex h-14 items-center justify-center rounded-pill border border-white px-8 font-bold text-white transition-colors hover:bg-white/10"
               >
                 문의하기
-              </a>
+              </button>
             </div>
           </RevealOnScroll>
         </div>

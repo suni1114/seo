@@ -25,7 +25,7 @@ const TOOLS = [
 
 export function MoreToolsSection() {
   return (
-    <section className="bg-bg-soft py-24 sm:py-32">
+    <section className="bg-[#f1f1f1] py-24 sm:py-32">
       <Container>
         <RevealOnScroll>
           <div className="mx-auto max-w-2xl text-center">
@@ -51,7 +51,7 @@ export function MoreToolsSection() {
                 href={tool.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex h-full flex-col border border-fg-faint/30 bg-white p-6 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-sticky sm:p-8"
+                className="group flex h-full flex-col border-2 border-fg-faint/30 bg-white p-6 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-sticky sm:p-8"
               >
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand">
                 {tool.eyebrow}

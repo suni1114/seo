@@ -78,6 +78,29 @@ function TypewriterHeadline({ start }: { start: boolean }) {
   );
 }
 
+// 장식용 유선형(눈모양) 외곽선 — 아주 연한 회색 헤어라인.
+// 어두운 회색 저투명도라 흰 영역에서만 은은하게 보이고 검은 코너에선 자연히 사라짐.
+function EyeOutline({ className }: { className?: string }) {
+  return (
+    <span className={`absolute block aspect-[1000/600] ${className ?? ""}`}>
+      <svg
+        viewBox="0 0 1000 600"
+        className="h-full w-full"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d={EYE_PATH}
+          stroke="#222222"
+          strokeOpacity="0.08"
+          strokeWidth="1.2"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+    </span>
+  );
+}
+
 export function HeroSection() {
   const rootRef = useRef<HTMLElement | null>(null);
   const eyeGroupRef = useRef<HTMLDivElement | null>(null);
@@ -101,20 +124,17 @@ export function HeroSection() {
       // 스크롤 시 흰 눈이 더 커져 검은 모서리가 사라짐 (8 → 18)
       const setupScroll = () => {
         gsap.set(eyeShape, { rotation: -12 });
-        gsap.fromTo(
-          eyeShape,
-          { scale: 4.859 },
-          {
-            scale: 10.41,
-            ease: "none",
-            scrollTrigger: {
-              trigger: root,
-              start: "top top",
-              end: "bottom bottom",
-              scrub: 1,
-            },
+        // .to (fromTo 아님) — 현재 스케일에서 이어서 커지므로 핸드오프 시 튐 없음
+        gsap.to(eyeShape, {
+          scale: 3.065,
+          ease: "none",
+          scrollTrigger: {
+            trigger: root,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 1,
           },
-        );
+        });
       };
 
       const reduced = window.matchMedia(
@@ -137,7 +157,7 @@ export function HeroSection() {
 
       // 인트로 생략(모션감소 / 재방문이며 새로고침 아님): 최종 히어로 상태 즉시 표시
       if (reduced || (seen && !isReload)) {
-        gsap.set(eyeShape, { scale: 4.859, rotation: -12 });
+        gsap.set(eyeShape, { scale: 1, rotation: -12, autoAlpha: 1 });
         gsap.set(details, { autoAlpha: 0 });
         gsap.set(content, { autoAlpha: 1 });
         setTypeStart(true);
@@ -154,9 +174,10 @@ export function HeroSection() {
         /* noop */
       }
 
-      // 초기 상태: 검은 화면 + 눈 심벌(SSR 자연 크기 = scale 1, 줄이지 않음), 콘텐츠 숨김
+      // 초기 상태: 검은 화면 + 눈 심벌(깜빡임 크기 = scale 0.2058, 똑바로 = rotation 0).
+      // 박스를 키워 선명도 확보. 콘텐츠 숨김
       gsap.set(eyeGroup, { scaleY: 1 });
-      gsap.set(eyeShape, { scale: 1, rotation: 0 });
+      gsap.set(eyeShape, { scale: 0.1752, rotation: 0, autoAlpha: 1 });
       gsap.set(details, { autoAlpha: 1, scale: 1 });
       gsap.set(content, { autoAlpha: 0 });
 
@@ -182,12 +203,20 @@ export function HeroSection() {
         { autoAlpha: 0, scale: 0.85, duration: 0.22, ease: "power1.in" },
         1.45,
       );
-      // 흰 눈 모양 확대 + 살짝 회전 (마스크처럼 흰 화면을 엶)
-      // 부드럽게 가속·감속해 정지 지점에서 스크롤 확대로 자연스럽게 이어짐
+      // 흰 눈 모양 확대 (마스크처럼 흰 화면을 엶)
+      // power2.in: 깜빡임 후 정지 상태에서 속도 0부터 시작하되 끝으로 갈수록 가속
+      // → 눈 속으로 빨려 들어가는 느낌. duration도 단축해 조금 더 빠르게 진행
       tl.to(
         eyeShape,
-        { scale: 4.859, rotation: -12, duration: 1.1, ease: "power2.out" },
-        1.62,
+        { scale: 1, duration: 0.95, ease: "power2.in" },
+        1.55,
+      );
+      // 열리면서 기울어짐(0° → -12°): 회전을 스케일과 분리하고, 눈이 작은 여는 초반에 몰아
+      // 부드럽게 마무리(power2.out) → 큰 눈에서 급회전 스윕이 없어 끊김 방지
+      tl.to(
+        eyeShape,
+        { rotation: -12, duration: 1.0, ease: "power2.out" },
+        1.5,
       );
       // 히어로 콘텐츠 등장 + 타이핑 시작
       tl.add(() => {
@@ -208,7 +237,7 @@ export function HeroSection() {
     <section
       ref={rootRef}
       id="hero"
-      className="relative -mt-16 min-h-[180vh] sm:-mt-20"
+      className="relative -mt-16 min-h-[130vh] sm:-mt-20"
       style={{ background: "#000000" }}
     >
       <div className="sticky top-0 h-screen overflow-hidden" style={{ background: "#000000" }}>
@@ -217,8 +246,9 @@ export function HeroSection() {
           {/* 흰 눈 모양 (SVG, 확대되어 마스크 역할) */}
           <div
             ref={eyeShapeRef}
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 will-change-transform"
-            style={{ width: "clamp(403px, 32.3vw, 438px)", aspectRatio: "1000 / 600" }}
+            id="hero-eye"
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 will-change-transform"
+            style={{ width: "clamp(2300px, 184.4vw, 2500px)", aspectRatio: "1000 / 600" }}
           >
             <svg viewBox="0 0 1000 600" className="block h-full w-full" aria-hidden="true">
               <path d={EYE_PATH} fill="#ffffff" />
@@ -229,12 +259,12 @@ export function HeroSection() {
           <div
             ref={detailsRef}
             aria-hidden="true"
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 will-change-transform"
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 will-change-transform"
             style={{ width: "clamp(88px, 9vw, 170px)", height: "clamp(88px, 9vw, 170px)" }}
           >
             <div
               className="relative flex h-full w-full items-center justify-center rounded-full"
-              style={{ background: "#6366f1" }}
+              style={{ background: "#0145b3" }}
             >
               <svg
                 viewBox="0 0 24 24"
@@ -254,7 +284,7 @@ export function HeroSection() {
                   top: "-12%",
                   width: "26%",
                   height: "26%",
-                  background: "#6366f1",
+                  background: "#0145b3",
                 }}
               />
             </div>
@@ -266,6 +296,46 @@ export function HeroSection() {
           ref={contentRef}
           className="absolute inset-0 z-10 flex items-center justify-center opacity-0"
         >
+          {/* 트렌디한 오로라(mesh) 배경 — 중앙(글자)은 비우고 상·하·좌·우 가장자리 중앙에만 은은하게.
+              검은 대각 코너와 겹치지 않도록 모서리 대신 가장자리 중앙에 배치 */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 overflow-hidden"
+          >
+            <span className="absolute left-[-7%] top-1/2 h-[30rem] w-[30rem] -translate-y-1/2 rounded-full bg-[#0145b3]/14 blur-[90px]" />
+            <span className="absolute right-[-7%] top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 rounded-full bg-[#4b1e8a]/14 blur-[90px]" />
+            <span className="absolute left-1/2 top-[-12%] h-72 w-[36rem] -translate-x-1/2 rounded-full bg-[#3f78d4]/12 blur-[80px]" />
+            <span className="absolute bottom-[-14%] left-1/2 h-80 w-[38rem] -translate-x-1/2 rounded-full bg-[#0145b3]/10 blur-[90px]" />
+          </div>
+
+          {/* 유선형(눈모양) 외곽선 패턴 — 가장자리로 흘러나가게, 겹친 것과 동떨어진 것을 섞어 배치 */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 overflow-hidden"
+          >
+            {/* 좌측 클러스터(겹침) */}
+            <EyeOutline className="left-[-13%] top-[12%] w-[34rem] rotate-[-12deg]" />
+            <EyeOutline className="left-[-5%] top-[24%] w-[24rem] rotate-[9deg]" />
+            <EyeOutline className="left-[-10%] top-[38%] w-[28rem] rotate-[4deg]" />
+            <EyeOutline className="left-[-3%] top-[52%] w-[20rem] rotate-[-8deg]" />
+            <EyeOutline className="left-[-14%] top-[62%] w-[32rem] rotate-[13deg]" />
+            {/* 우측 클러스터(겹침) */}
+            <EyeOutline className="right-[-15%] top-[14%] w-[36rem] rotate-[10deg]" />
+            <EyeOutline className="right-[-4%] top-[28%] w-[22rem] rotate-[-11deg]" />
+            <EyeOutline className="right-[-15%] top-[40%] w-[40rem] rotate-[11deg]" />
+            <EyeOutline className="right-[-3%] top-[54%] w-[22rem] rotate-[-13deg]" />
+            <EyeOutline className="right-[-11%] top-[66%] w-[30rem] rotate-[6deg]" />
+            {/* 상단(동떨어짐 + 겹침) */}
+            <EyeOutline className="left-[24%] top-[-17%] w-[30rem] rotate-[-6deg]" />
+            <EyeOutline className="left-[44%] top-[-13%] w-[24rem] rotate-[8deg]" />
+            <EyeOutline className="left-[60%] top-[-19%] w-[28rem] rotate-[-10deg]" />
+            {/* 하단(겹침 + 동떨어짐) */}
+            <EyeOutline className="bottom-[-19%] left-[12%] w-[36rem] rotate-[7deg]" />
+            <EyeOutline className="bottom-[-9%] left-[26%] w-[24rem] rotate-[-9deg]" />
+            <EyeOutline className="bottom-[-15%] left-[42%] w-[30rem] rotate-[5deg]" />
+            <EyeOutline className="bottom-[-11%] right-[28%] w-[26rem] rotate-[-4deg]" />
+            <EyeOutline className="bottom-[-20%] right-[10%] w-[34rem] rotate-[12deg]" />
+          </div>
           <Container>
             <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 px-2 text-center sm:gap-8">
               <TypewriterHeadline start={typeStart} />

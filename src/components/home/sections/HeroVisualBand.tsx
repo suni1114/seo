@@ -48,7 +48,7 @@ export function HeroVisualBand() {
           >
             <span
               className="block h-14 w-14 rounded-full sm:h-20 sm:w-20"
-              style={{ background: "#1B42DE", opacity: 0.85 }}
+              style={{ background: "#0145b3", opacity: 0.85 }}
             />
           </FloatingObject>
 
