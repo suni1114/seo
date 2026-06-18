@@ -10,13 +10,16 @@
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
+    "@hookform/resolvers": "^5.4.0",
     "gsap": "^3.15.0",
     "next": "16.2.6",
     "node-html-parser": "^7.1.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
+    "react-hook-form": "^7.79.0",
     "undici": "^8.2.0",
-    "wanted-sans": "^1.0.3"
+    "wanted-sans": "^1.0.3",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
