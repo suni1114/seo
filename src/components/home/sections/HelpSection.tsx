@@ -1,11 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { Fragment, useRef, useState } from "react";
 import { Container } from "@/components/ui/Container";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import RevealOnScroll from "@/components/animations/RevealOnScroll";
-import StaggerChildren from "@/components/animations/StaggerChildren";
 
 const SERVICES = [
   {
@@ -75,100 +74,197 @@ function HeadlineReveal() {
       className="mt-4 break-keep text-3xl font-black tracking-tight text-fg sm:text-5xl"
     >
       {HEADLINE_WORDS.map((word, i) => (
-        <span key={i} data-word className="mr-[0.25em] inline-block">
-          {word}
-        </span>
+        <Fragment key={i}>
+          <span data-word className="mr-[0.25em] inline-block">
+            {word}
+          </span>
+          {word.endsWith(",") && <br />}
+        </Fragment>
       ))}
     </h2>
   );
 }
 
-export function HelpSection() {
-  const rootRef = useRef<HTMLElement | null>(null);
+function HelpHeading() {
+  return (
+    <div className="mx-auto max-w-3xl text-center">
+      <RevealOnScroll>
+        <p className="text-xs uppercase tracking-[0.2em] text-fg-subtle">NEXT</p>
+      </RevealOnScroll>
 
-  // 박스가 화면 중앙에 올 때 둥근 모서리 → 직각으로 펴짐 (중앙 지나면 다시 둥글어짐)
+      <HeadlineReveal />
+
+      <RevealOnScroll delay={0.1}>
+        <p className="mt-4 break-keep leading-relaxed text-fg-muted">
+          진단은 시작일 뿐. 디애드가 검색 노출 개선부터 콘텐츠 제작, 기술 SEO
+          구현까지 함께합니다.
+        </p>
+      </RevealOnScroll>
+    </div>
+  );
+}
+
+export function HelpSection() {
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const [active, setActive] = useState(0);
+  const activeRef = useRef(0);
+
+  // 스크롤 진행도 → 활성 스텝 (데스크톱만)
   useGSAP(
     () => {
-      const root = rootRef.current;
-      if (!root) return;
-      const boxes =
-        root.querySelectorAll<HTMLElement>("[data-radius-box]");
-      if (boxes.length === 0) return;
-
+      const el = scrollRef.current;
+      if (!el) return;
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        boxes.forEach((box) => {
-          // 중앙까지: 라운딩을 오래 유지(power4.in)하다 중앙 직전에 직각으로 펴짐.
-          // 중앙 통과 후엔 직각 유지(end=center). 스크롤을 내리면 위치 기반으로 다시 둥글어짐.
-          gsap.fromTo(
-            box,
-            { borderRadius: "80px" },
-            {
-              borderRadius: "0px",
-              ease: "power4.in",
-              scrollTrigger: {
-                trigger: box,
-                start: "top bottom",
-                end: "center center",
-                scrub: true,
-              },
-            },
-          );
+      mm.add("(min-width: 1024px)", () => {
+        const st = ScrollTrigger.create({
+          trigger: el,
+          start: "top top",
+          end: "bottom bottom",
+          onUpdate: (self) => {
+            const idx = Math.min(
+              SERVICES.length - 1,
+              Math.floor(self.progress * SERVICES.length),
+            );
+            if (idx !== activeRef.current) {
+              activeRef.current = idx;
+              setActive(idx);
+            }
+          },
         });
+        return () => st.kill();
       });
-
       return () => mm.revert();
     },
-    { scope: rootRef },
+    { scope: scrollRef },
   );
 
+  const scrollToStep = (i: number) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const top = window.scrollY + el.getBoundingClientRect().top;
+    const range = el.offsetHeight - window.innerHeight;
+    window.scrollTo({
+      top: top + (range * (i + 0.5)) / SERVICES.length,
+      behavior: "smooth",
+    });
+  };
+
   return (
-    <section id="improve" ref={rootRef} className="scroll-mt-20 bg-bg py-24 sm:py-32">
-      <Container>
-        <div className="mx-auto max-w-5xl text-center">
-          <RevealOnScroll>
-            <p className="text-xs uppercase tracking-[0.2em] text-fg-subtle">
-              NEXT
-            </p>
-          </RevealOnScroll>
+    <section id="improve" className="scroll-mt-20 bg-bg">
+      {/* 데스크톱: 스크롤리텔링 — 타이틀·메뉴·이미지가 함께 고정되었다가 끝나면 같이 올라감 */}
+      <div
+        ref={scrollRef}
+        className="relative mb-24 hidden sm:mb-32 lg:block"
+        style={{ height: `${SERVICES.length * 66}vh` }}
+      >
+        <div className="sticky top-0 pt-24">
+          <div className="mx-auto w-full max-w-[1760px] px-6 sm:px-10">
+            <HelpHeading />
+            <div className="mt-12 grid grid-cols-[minmax(220px,260px)_1fr] items-start gap-12 xl:gap-16">
+              {/* 좌측 메뉴 — 시작점을 이미지 속 흰색 박스(top-8)에 맞춤 */}
+              <nav className="pt-8">
+                <ul>
+                  {SERVICES.map((s, i) => {
+                    const on = i === active;
+                    return (
+                      <li key={s.title}>
+                        <button
+                          type="button"
+                          onClick={() => scrollToStep(i)}
+                          className={`flex w-full items-start gap-4 border-l-2 py-5 pl-5 text-left transition-colors duration-300 ${
+                            on ? "border-brand" : "border-fg-faint/25"
+                          }`}
+                        >
+                          <span
+                            className={`text-sm font-bold tabular-nums transition-colors duration-300 ${
+                              on ? "text-brand" : "text-fg-subtle"
+                            }`}
+                          >
+                            {`0${i + 1}`}
+                          </span>
+                          <span
+                            className={`text-lg font-bold leading-snug transition-colors duration-300 ${
+                              on ? "text-fg" : "text-fg-subtle"
+                            }`}
+                          >
+                            {s.title}
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
 
-          <HeadlineReveal />
-
-          <RevealOnScroll delay={0.1}>
-            <p className="mt-4 break-keep leading-relaxed text-fg-muted">
-              진단은 시작일 뿐. 디애드가 검색 노출 개선부터 콘텐츠 제작, 기술 SEO
-              구현까지 함께합니다.
-            </p>
-          </RevealOnScroll>
+              {/* 우측 대형 이미지 — 아래에서 올라와 이전 이미지를 덮는 슬라이드 */}
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[32px] bg-bg-soft shadow-[0_30px_80px_-40px_rgba(0,0,0,0.4)]">
+                {SERVICES.map((s, i) => (
+                  <div
+                    key={s.title}
+                    className="absolute inset-0 transition-transform duration-700 ease-out"
+                    style={{
+                      transform:
+                        i <= active ? "translateY(0)" : "translateY(100%)",
+                      zIndex: i,
+                    }}
+                  >
+                    <Image
+                      src={s.image}
+                      alt=""
+                      fill
+                      unoptimized
+                      sizes="60vw"
+                      className="object-cover"
+                    />
+                    {/* 이미지 상단의 흰색 설명 박스 */}
+                    <div className="absolute inset-x-6 top-6 sm:inset-x-8 sm:top-8">
+                      <div className="rounded-2xl bg-white/95 px-6 py-10 shadow-[0_14px_44px_-18px_rgba(0,0,0,0.35)] backdrop-blur sm:px-7 sm:py-14">
+                        <div className="flex items-center gap-3">
+                          <span className="inline-flex h-9 shrink-0 items-center rounded-full bg-[#16233f] px-4 text-base font-extrabold tracking-wider text-[#38bdf8]">
+                            {`0${i + 1}`}
+                          </span>
+                          <h3 className="text-3xl font-extrabold tracking-tight text-fg">
+                            {s.title}
+                          </h3>
+                        </div>
+                        <p className="mt-3 break-keep text-lg leading-relaxed text-fg-muted">
+                          {s.body}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
 
-        <StaggerChildren className="mt-16 grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-12 lg:gap-16">
-          {SERVICES.map((service) => (
-            <article key={service.title} className="group text-left">
-              <div
-                data-radius-box
-                className="relative aspect-[40/21] w-full overflow-hidden rounded-[80px] bg-bg-soft"
-              >
+      {/* 모바일: 세로 스택 */}
+      <Container className="pb-24 pt-24 sm:pb-32 sm:pt-32 lg:hidden">
+        <HelpHeading />
+        <div className="mt-12 flex flex-col gap-12">
+          {SERVICES.map((s) => (
+            <article key={s.title}>
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl bg-bg-soft">
                 <Image
-                  src={service.image}
+                  src={s.image}
                   alt=""
                   fill
                   unoptimized
-                  sizes="(min-width: 640px) 50vw, 100vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  sizes="100vw"
+                  className="object-cover"
                 />
               </div>
-              <div className="mt-8 max-w-xl">
-                <h3 className="text-2xl font-black tracking-tight text-fg sm:text-3xl">
-                  {service.title}
-                </h3>
-                <p className="mt-4 break-keep text-base leading-relaxed text-fg-muted sm:text-lg">
-                  {service.body}
-                </p>
-              </div>
+              <h3 className="mt-5 text-2xl font-black tracking-tight text-fg">
+                {s.title}
+              </h3>
+              <p className="mt-3 break-keep text-base leading-relaxed text-fg-muted">
+                {s.body}
+              </p>
             </article>
           ))}
-        </StaggerChildren>
+        </div>
       </Container>
     </section>
   );

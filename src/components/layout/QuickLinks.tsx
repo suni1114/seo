@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
@@ -10,15 +11,16 @@ type QuickLink = {
   name: string;
   href: string;
   label: string; // 호버 시 노출되는 한 줄 문구(어떤 진단인지)
-  icon: ReactNode;
+  icon?: ReactNode;
+  image?: string; // 검정 심볼 이미지 — 다크 배경에선 흰색으로 자동 invert
 };
 
-function SearchIcon() {
+function AiIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6 sm:h-7 sm:w-7">
       <defs>
         <linearGradient
-          id="ql-search"
+          id="ql-ai1"
           x1="3"
           y1="3"
           x2="21"
@@ -29,47 +31,15 @@ function SearchIcon() {
           <stop offset="1" stopColor="#4b1e8a" />
         </linearGradient>
       </defs>
-      <circle cx="10.5" cy="10.5" r="6.5" stroke="url(#ql-search)" strokeWidth="2.3" />
+      {/* 메인 스파클(AI) */}
       <path
-        d="M15.5 15.5 L20.5 20.5"
-        stroke="url(#ql-search)"
-        strokeWidth="2.3"
-        strokeLinecap="round"
+        d="M12 2.5c.5 4.6 1.6 6.4 6.2 7.1-4.6.7-5.7 2.5-6.2 7.1-.5-4.6-1.6-6.4-6.2-7.1 4.6-.7 5.7-2.5 6.2-7.1Z"
+        fill="url(#ql-ai1)"
       />
+      {/* 작은 스파클 */}
       <path
-        d="M8 10.5 L10 12.5 L13.5 8.5"
-        stroke="url(#ql-search)"
-        strokeWidth="2.1"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function SparkleIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6 sm:h-7 sm:w-7">
-      <defs>
-        <linearGradient
-          id="ql-ai"
-          x1="3"
-          y1="3"
-          x2="21"
-          y2="21"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop stopColor="#e0162b" />
-          <stop offset="1" stopColor="#f2c200" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M13 2.5c.4 4 1.4 5.6 5.5 6.5-4.1.9-5.1 2.5-5.5 6.5-.4-4-1.4-5.6-5.5-6.5 4.1-.9 5.1-2.5 5.5-6.5Z"
-        fill="url(#ql-ai)"
-      />
-      <path
-        d="M19 14c.2 2 .7 2.8 2.8 3.2-2.1.4-2.6 1.2-2.8 3.3-.2-2.1-.7-2.9-2.8-3.3 2.1-.4 2.6-1.2 2.8-3.2Z"
-        fill="url(#ql-ai)"
+        d="M19 14.5c.25 2.1.75 2.9 2.9 3.2-2.15.3-2.65 1.1-2.9 3.3-.25-2.2-.75-3-2.9-3.3 2.15-.3 2.65-1.1 2.9-3.2Z"
+        fill="url(#ql-ai1)"
       />
     </svg>
   );
@@ -80,13 +50,13 @@ const LINKS: QuickLink[] = [
     name: "AI 코드 보안 진단 (Cerberus)",
     href: "https://cerberus-agent.vercel.app/",
     label: "AI가 짜준 코드, 안전한가?",
-    icon: <SearchIcon />,
+    icon: <AiIcon />,
   },
   {
     name: "네이버 지식iN AI 자동답변 (Pique)",
     href: "https://pique.usefullabs.co.kr/",
     label: "네이버 지식iN AI 자동답변",
-    icon: <SparkleIcon />,
+    image: "/images/pique-symbol.png",
   },
 ];
 
@@ -170,7 +140,21 @@ export function QuickLinks() {
           style={{ animationDelay: `${i * 0.4}s` }}
           className={`quick-float group relative flex h-12 w-12 items-center justify-center rounded-2xl border backdrop-blur-md transition-[transform,box-shadow,background-color,border-color,color] duration-300 hover:scale-[1.06] hover:[animation-play-state:paused] sm:h-14 sm:w-14 ${cube}`}
         >
-          {link.icon}
+          {link.image ? (
+            <span className="relative block h-5 w-5 sm:h-6 sm:w-6">
+              <Image
+                src={link.image}
+                alt=""
+                fill
+                unoptimized
+                className={`object-contain transition-[filter] duration-300 ${
+                  dark ? "invert" : ""
+                }`}
+              />
+            </span>
+          ) : (
+            link.icon
+          )}
           <span
             className={`pointer-events-none absolute right-full top-1/2 mr-3 -translate-y-1/2 translate-x-2 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-bold opacity-0 shadow-lg transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 ${tip}`}
           >

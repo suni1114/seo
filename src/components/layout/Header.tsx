@@ -188,6 +188,10 @@ export function Header() {
         >
           <Link
             href="/"
+            onClick={() => {
+              // 이미 홈이면 같은 경로 이동은 무반응 → 맨 위로 스크롤
+              if (isHome) window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
             className="relative z-10 inline-flex items-center gap-2.5"
             aria-label="VOYO 홈"
           >
@@ -241,7 +245,7 @@ export function Header() {
                 btnWhite
                   ? "border-white/50 text-white hover:border-white"
                   : scrolled
-                    ? "border-transparent bg-white text-fg shadow-sm hover:text-brand"
+                    ? "border-transparent bg-[#222222] text-white shadow-sm hover:bg-[#333333]"
                     : "border-fg-faint/40 text-fg hover:border-brand hover:text-brand"
               }`}
             >

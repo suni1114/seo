@@ -68,8 +68,21 @@ const TESTIMONIALS = [
 
 export function WhySection() {
   return (
-    <section className="bg-bg-soft pt-24 pb-36 sm:pt-32 sm:pb-48">
-      <Container>
+    <section className="relative overflow-hidden bg-bg-soft pt-24 pb-36 sm:pt-32 sm:pb-48">
+      {/* 배경 이미지 — public/images/why-bg.webp 에 파일을 넣으세요 */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0"
+      >
+        <Image
+          src="/images/why-bg.webp"
+          alt=""
+          fill
+          unoptimized
+          className="object-cover"
+        />
+      </div>
+      <Container className="relative z-10">
         <RevealOnScroll>
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs uppercase tracking-[0.2em] text-fg-subtle">
@@ -84,11 +97,7 @@ export function WhySection() {
           </div>
         </RevealOnScroll>
 
-        {/* 포스트잇을 붙여놓는 보드판 (깔끔한 검정) */}
-        <div
-          className="relative mt-16 rounded-[28px] bg-[#161616] p-8 shadow-[0_30px_70px_-30px_rgba(0,0,0,0.6)] ring-1 ring-white/10 sm:mt-20 sm:p-14 lg:p-20"
-        >
-          <StaggerChildren className="grid auto-rows-fr grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+        <StaggerChildren className="relative z-10 mt-16 grid auto-rows-fr grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
           {TESTIMONIALS.map((t, i) => {
             const tone = TONES[i % TONES.length];
             return (
@@ -125,8 +134,7 @@ export function WhySection() {
               </div>
             );
           })}
-          </StaggerChildren>
-        </div>
+        </StaggerChildren>
       </Container>
     </section>
   );

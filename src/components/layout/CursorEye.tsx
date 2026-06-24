@@ -57,7 +57,7 @@ export function CursorEye() {
     <div
       ref={elRef}
       aria-hidden="true"
-      className={`pointer-events-none fixed left-0 top-0 z-[60] -ml-[15px] -mt-[15px] transition-opacity duration-300 ${
+      className={`pointer-events-none fixed left-0 top-0 z-[60] ml-[22px] -mt-[16px] transition-opacity duration-300 ${
         visible ? "opacity-100" : "opacity-0"
       }`}
     >
@@ -67,10 +67,9 @@ export function CursorEye() {
         viewBox="0 0 30 30"
         className="cursor-eye drop-shadow-[0_2px_5px_rgba(0,0,0,0.18)]"
       >
-        <circle
-          cx="15"
-          cy="15"
-          r="13"
+        {/* 유선형(아몬드) 눈 — 통통한 눈매 */}
+        <path
+          d="M2 15 C7 3 23 3 28 15 C23 27 7 27 2 15 Z"
           fill="#ffffff"
           stroke="#dbe4f3"
           strokeWidth="1.5"
